@@ -1,0 +1,744 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Multilinear Ergodic Singular Integrals and Polynomial Carleson Operators Converge Pointwise and Noncommutatively for Log-Dini Filtered Observables},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\Var}{\mathrm{V}}
+
+\title[Multilinear Ergodic Singular Integrals and Polynomial Carleson Operators]{Multilinear Ergodic Singular Integrals and Polynomial Carleson Operators Converge Pointwise and Noncommutatively for Log-Dini Filtered Observables}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37A30; Secondary 42B20, 46L55, 60G42}
+\keywords{multiscale martingale peeling, multilinear ergodic Hilbert transform, polynomial Carleson operator, Calder\'on--Zygmund singular integrals, r-variation, noncommutative ergodic theory, finite von Neumann algebras}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25868138}{January 1, 2027, 14:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KKDTR.VNQKF}{mathpreprints.org/KKDTR.VNQKF}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We establish pointwise almost-everywhere convergence, finite $r$-variation ($r>2$), simultaneous all-degree polynomial Carleson control, higher-dimensional $\mathbb{Z}^d$ Calder\'on--Zygmund extensions, and noncommutative two-sided almost uniform convergence for \emph{multilinear ergodic singular integrals} of arbitrary arity $k\ge 1$---including the trilinear and $k$-linear ergodic Hilbert transforms ($k\ge 3$) whose Euclidean $L^p$ boundedness remains open. Every theorem is proved completely from first principles via \emph{multiscale martingale peeling}, with zero external load-bearing citations and without standard Borel, separability, ergodicity, hyperfiniteness, or asymptotic abelianness hypotheses. On any invertible measure-preserving $\mathbb{Z}$-system $(X,\mathcal{B},\mu,T)$ with a $T$-covariant filtration $(\mathcal{F}_m)_{m\in\mathbb{Z}}$ and tail $\sigma$-algebra $\mathcal{T}:=\bigcap_{m\in\mathbb{Z}}\mathcal{F}_m$, let $\mathcal{D}_{\log}^p(X,\mu,\mathcal{F}_\bullet)$ ($p\in\{2,\infty\}$) denote the \emph{Log-Dini filtration space} of bounded observables satisfying $\sum_{L=0}^\infty(L+1)\omega_p(f;2^L)<\infty$ (containing all finite-cylinder observables, all H\"older-continuous observables on Bernoulli shifts, and all observables with polylogarithmic decay $\omega_p(f;m)=O((\log(m+2))^{-2-\delta})$ ($\delta>0$)). For any admissible integer-valued polynomials $P_1,\ldots,P_k\in\mathbb{Q}[n]$ with $\deg P_j\ge 1$ and pairwise non-constant differences $\deg(P_i-P_j)\ge 1$, and any discrete Calder\'on--Zygmund size-$1$ kernel $|K(n)|\le C_K/|n|$, we prove: (i) for $f_1,\ldots,f_k\in\mathcal{D}_{\log}^2$, the tail-subtracted truncated singular integrals converge $\mu$-a.e.\ (both one-sided halves separately) and in $L^2$ with finite $L^1$ $r$-variation for every $r>2$ (yielding raw principal-value $k$-linear polynomial ergodic Hilbert transform convergence and $r$-variation on every $K$-system); (ii) for $f_1,\ldots,f_k\in\mathcal{D}_{\log}^\infty$, writing $e(t):=e^{2\pi i t}$, the polynomial-modulated singular integrals with phase $e(Q(n))$ are uniformly Cauchy and maximally finite over all real polynomials $Q\in\mathbb{R}[n]$ of degree $\le d$, simultaneously for every $d\ge 0$ on a single $\mu$-full-measure set; (iii) via cone partitioning and coordinate-directed filtrations, all three properties extend to higher-dimensional $\mathbb{Z}^d$ Calder\'on--Zygmund kernels $|K(\mathbf{n})|\le C_K\|\mathbf{n}\|_\infty^{-d}$ along distinct nonzero linear integer dilations $\mathbf{T}^{c_j\mathbf{n}}$ for every $d\ge 1$ and $k\ge 1$; (iv) via a self-contained dimension-free tracial noncommutative Azuma--Hoeffding inequality, simultaneous all-degree noncommutative multilinear polynomial Carleson two-sided almost uniform convergence holds for Log-Dini observables in arbitrary filtered finite von Neumann algebras (including the free group factor $L(\mathbb{F}_\infty)$); and (v) four sharpness counterexamples show the necessity of odd-kernel cancellation on the constant mode, pairwise non-constant polynomial differences, tail subtraction, and operator-projection cutoffs (alongside the logarithmic barrier to naive $L^\infty$ triangle-inequality approximation).\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KKDTR.VNQKF}{mathpreprints.org/KKDTR.VNQKF} and \href{https://github.com/david44hello/paper_multilinear_ergodic_singular_integrals/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 14:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25868138}{doi:10.5281/zenodo.25868138} (latest \href{https://doi.org/10.5281/zenodo.25868137}{25868137}) \textperiodcentered{} \href{https://github.com/david44hello/paper_multilinear_ergodic_singular_integrals/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_multilinear_ergodic_singular_integrals/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Pointwise ergodic theory of singular integrals sits at the intersection of harmonic analysis and dynamical systems. For a single observable, Cotlar~\cite{Cotlar55} proved almost-everywhere existence of the truncated ergodic Hilbert transform $\lim_{R\to\infty}\sum_{1\le|n|\le R}\frac{1}{n}f(T^n x)$ ($f\in L^1$), while Carleson's theorem~\cite{Carleson66} and its polynomial extension by Lie~\cite{Lie09,Lie20} govern the modulated polynomial Carleson operator $\sup_{\deg P\le d}\sup_{R\ge 1}|\sum_{1\le|n|\le R}\frac{e(P(n))}{n}f(T^n x)|$, with discrete Stein--Wainger analogues analyzed by Krause--Roos~\cite{KrauseRoos22}. For \emph{bilinear} operators ($k=2$), Lacey and Thiele~\cite{LaceyThiele97,LaceyThiele99} established $L^p$ bounds for the bilinear Hilbert transform, Lacey~\cite{Lacey00} proved bounds for the bilinear maximal function, Demeter~\cite{Demeter07} proved pointwise convergence of the ergodic bilinear Hilbert transform, and subsequent breakthroughs established discrete maximal, variational ($r>2$), and bilinear polynomial ergodic theorems~\cite{MirekTrojan16,KrauseMirekTao22,Krause22}.
+
+By contrast, three major frontiers have remained wide open:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item \emph{Higher arity ($k\ge 3$):} Even for the classical trilinear Hilbert transform $\sum_{n\ne 0}\frac{1}{n}f_1(x+n)f_2(x+2n)f_3(x+3n)$ on $\Z$ or $\R$, $L^p$ boundedness is a celebrated open problem, and almost-everywhere convergence of $k$-linear ergodic Hilbert transforms ($k\ge 3$), polynomial $k$-linear Hilbert transforms, and $k$-linear polynomial Carleson operators has been out of reach of classical time-frequency analysis.
+ \item \emph{Higher-dimensional multilinear Calder\'on--Zygmund singular integrals on $\Z^d$ ($d\ge 2$, $k\ge 2$):} Controlling truncated singular integrals $\sum_{1\le\|\bn\|_\infty\le R}K(\bn)e(P(\bn))\prod_{j=1}^k f_j(\bT^{c_j\bn}x)$ with $|K(\bn)|\le C_K\|\bn\|_\infty^{-d}$ simultaneously over all multivariate polynomials $P\in\R[n_1,\ldots,n_d]$ of all degrees.
+ \item \emph{Noncommutative multilinear ergodic Hilbert transforms and Carleson operators:} Establishing two-sided almost uniform convergence of $\sum_{1\le|n|\le R}\frac{e(P(n))}{n}\prod_{j=1}^k\alpha^{P_j(n)}(x_j)$ in arbitrary finite von Neumann algebras $(\MM,\tau)$ (extending noncommutative maximal ergodic inequalities and tracial martingale methods~\cite{JungeXu07,HongLiaoWang21}) without separability, hyperfiniteness, or asymptotic abelianness.
+\end{enumerate}
+
+A fundamental obstruction distinguishes ergodic singular integrals from Ces\`aro ergodic averages: because $\sum_{n=1}^R\frac{1}{n}=\log R+O(1)$ diverges logarithmically, one cannot approximate general observables $f_j$ by finite-level truncations $\tilde f_j$ using a naive triangle inequality or a single-term maximal ergodic bound when $k\ge 3$ (where no $k$-linear maximal singular integral inequality is known).
+
+In this paper we bypass this barrier completely by introducing \emph{multiscale martingale peeling}, decomposing each observable into symmetric two-sided filtration shells $f_j=\E[f_j\mid\TT]+\sum_{L=0}^\infty\Delta_L f_j$ at dyadic scales $2^L$ and splitting each $L$-th shell's singular integral at a scale-dependent horizon $N_L$ ($N_L\asymp 2^L$ for $L^2$ and $r$-variation control; the quadratic horizon $N_L\asymp 2^{2L}$ for simultaneous polynomial Carleson control). Every theorem and lemma in Sections~\ref{sec:engines}--\ref{sec:sharpness} is proved completely from scratch with zero external load-bearing citations; all bibliographic references appear exclusively in this introduction as historical context.
+
+\subsection{Setup, filtrations, and Log-Dini spaces}\label{sec:setup}
+
+Throughout, write $e(t):=e^{2\pi i t}$ for $t\in\R$, and for a probability space $(X,\BB,\mu)$ denote expectation by $\E_\mu[g]=\E[g]:=\int_X g\,d\mu$. Let $(X,\BB,\mu)$ be an arbitrary probability space (no standard Borel, separability, or ergodicity hypothesis is assumed) and $T:X\to X$ an invertible $\mu$-preserving transformation.
+
+\begin{definition}[Covariant filtration and Log-Dini regularity spaces]\label{def:setup}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item A \emph{$T$-covariant filtration} $\FF_\bullet=(\FF_m)_{m\in\Z}$ on $(X,\BB,\mu,T)$ is a bi-infinite increasing family of sub-$\sigma$-algebras of $\BB$ satisfying $\FF_m\subseteq\FF_{m+1}$, $T^{-1}\FF_m=\FF_{m+1}$ \textup{(mod~$\mu$)} for all $m\in\Z$, and $\bigvee_{m\in\Z}\FF_m=\BB$ \textup{(mod~$\mu$)}. Its \emph{tail $\sigma$-algebra} is $\TT:=\bigcap_{m\in\Z}\FF_m$ (which satisfies $T^{-1}\TT=\TT$ mod~$\mu$). The system is a \emph{$K$-system} if $\TT=\{\emptyset,X\}$ \textup{(mod~$\mu$)}.
+ \item For $p\in\{2,\infty\}$, $f\in L^\infty(X,\mu)$, and every integer $m\ge 0$, define the \emph{symmetric filtration modulus} at scale $m$ by
+ \[
+  \omega_p(f;m):=\big\|f-\E[f\mid\FF_m]\big\|_{L^p}+\big\|\E[f\mid\FF_{-m}]-\E[f\mid\TT]\big\|_{L^p},
+ \]
+ and define the \emph{Log-Dini filtration space} $\DD_{\log}^p(X,\mu,\FF_\bullet)\subseteq L^\infty(X,\mu)$ by
+ \[
+  \|f\|_{\DD_{\log}^p}:=\|f\|_{L^\infty}+\sum_{L=0}^\infty (L+1)\,\omega_p(f;2^L)<\infty.
+ \]
+ \item A \emph{discrete Calder\'on--Zygmund size-$1$ kernel} is a sequence $K:\Z\setminus\{0\}\to\C$ satisfying $|K(n)|\le C_K/|n|$ for all $n\in\Z\setminus\{0\}$ and some constant $C_K<\infty$.
+ \item A $k$-tuple of integer-valued polynomials $P_1,\ldots,P_k\in\Q[n]$ ($P_j(\Z)\subseteq\Z$) is \emph{admissible} if $\deg P_j\ge 1$ for every $1\le j\le k$ and $\deg(P_i-P_j)\ge 1$ for all $1\le i<j\le k$.
+ \item For a sequence $(a_R)_{R\ge 1}\subset\C$ and $r>0$, its \emph{$r$-variation seminorm} is
+ \[
+  \big\|(a_R)_{R\ge 1}\big\|_{\Var^r}:=\sup\left(\sum_{j=1}^J |a_{R_j}-a_{R_{j-1}}|^r\right)^{1/r},
+ \]
+ where the supremum runs over all finite strictly increasing sequences $1\le R_0<R_1<\cdots<R_J$ ($J\ge 1$).
+\end{enumerate}
+\end{definition}
+
+Note that the canonical two-sided Bernoulli shift $(A^\Z,\mathcal{A}^{\otimes\Z},\nu_0^{\otimes\Z},T)$ with $(Tx)_j:=x_{j+1}$ and $\FF_m:=\sigma(x_j:j\le m)$ satisfies $T^{-1}\{x_j\in B\}=\{x_{j+1}\in B\}\in\FF_{m+1}$ for $j\le m$, hence $T^{-1}\FF_m=\FF_{m+1}$ and $\TT=\{\emptyset,A^\Z\}$ (mod~$\nu_0^{\otimes\Z}$); taking its product with any invertible $\Z$-system $(Z,\mathcal{Z},\eta,S)$ via $\FF_m:=\sigma(x_j:j\le m)\otimes\mathcal{Z}$ yields tail $\TT=\{\emptyset,A^\Z\}\otimes\mathcal{Z}$ (mod~$\nu_0^{\otimes\Z}\otimes\eta$) without standard Borel hypotheses. Every finite-cylinder observable has $\omega_\infty(f;m)=0$ for large $m$, every H\"older-continuous observable on a Bernoulli shift has $\omega_\infty(f;m)\le C\theta^m$ ($\theta\in(0,1)$), and any observable satisfying $\omega_p(f;m)\le C(\log(m+2))^{-2-\delta}$ ($\delta>0$) lies in $\DD_{\log}^p(X,\mu,\FF_\bullet)$. Moreover $\DD_{\log}^\infty\subseteq\DD_{\log}^2$.
+
+\subsection{Main theorems}\label{sec:statements}
+
+For any $f_1,\ldots,f_k\in L^\infty(X,\mu)$, admissible polynomials $P_1,\ldots,P_k$, kernel $K:\Z\setminus\{0\}\to\C$, and integer $R\ge 1$, write
+\[
+ \Delta_n(x):=\prod_{j=1}^k f_j(T^{P_j(n)}x) - \prod_{j=1}^k \E[f_j\mid\TT](T^{P_j(n)}x),
+\]
+and define the one-sided and two-sided truncated multilinear singular integrals
+\[
+ H_R^+(x):=\sum_{n=1}^R K(n)\Delta_n(x),\qquad
+ H_R^-(x):=\sum_{n=-R}^{-1} K(n)\Delta_n(x),\qquad
+ H_R(x):=H_R^+(x)+H_R^-(x).
+\]
+
+\begin{theorem}[Pointwise convergence and $r$-variation for $k$-linear polynomial ergodic singular integrals]\label{thm:hilbert-vr}
+Let $(X,\BB,\mu,T)$ be an invertible measure-preserving system with a $T$-covariant filtration $\FF_\bullet=(\FF_m)_{m\in\Z}$ and tail $\TT$, let $k\ge 1$, let $P_1,\ldots,P_k\in\Q[n]$ be admissible integer-valued polynomials, and let $K:\Z\setminus\{0\}\to\C$ satisfy $|K(n)|\le C_K/|n|$. Then for all $f_1,\ldots,f_k\in\DD_{\log}^2(X,\mu,\FF_\bullet)$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item Both one-sided sums $H_R^+(x)$ and $H_R^-(x)$ (and hence $H_R(x)$) converge $\mu$-a.e.\ and in $L^2(X,\mu)$ as $R\to\infty$, and there exists a constant $C(k,P_1,\ldots,P_k)<\infty$ depending only on $k$ and $P_1,\ldots,P_k$ such that
+ \[
+  \left\|\sup_{R\ge 1}|H_R^\pm|\right\|_{L^2(X,\mu)} \le C(k,P_1,\ldots,P_k)\,C_K\,\prod_{j=1}^k\|f_j\|_{\DD_{\log}^2}.
+ \]
+ \item For every $r>2$, there exists a constant $C(r,k,P_1,\ldots,P_k)<\infty$ depending only on $r,k,P_1,\ldots,P_k$ such that the truncated singular integrals satisfy the $L^1$ $r$-variation bound
+ \[
+  \E_\mu\!\left[\big\|(H_R^\pm)_{R\ge 1}\big\|_{\Var^r}\right] \le C(r,k,P_1,\ldots,P_k)\,C_K\,\prod_{j=1}^k\|f_j\|_{\DD_{\log}^2} < \infty,
+ \]
+ and in particular $\|(H_R)_{R\ge 1}\|_{\Var^r}<\infty$ $\mu$-a.e.\ for every $r>2$.
+ \item \textup{(Raw principal-value $k$-linear ergodic Hilbert transform on $K$-systems.)} If $\TT=\{\emptyset,X\}$ \textup{(mod~$\mu$)} and $K$ is odd ($K(-n)=-K(n)$ for all $n\ge 1$, e.g.\ $K(n)=1/n$), then the uncentered principal-value singular integral
+ \[
+  \widetilde{H}_R(x):=\sum_{1\le|n|\le R} K(n)\prod_{j=1}^k f_j(T^{P_j(n)}x)
+ \]
+ equals $H_R(x)$ $\mu$-a.e.\ (and identically upon fixing the constant representative $\int f_j\,d\mu$), converges $\mu$-a.e.\ and in $L^2$ as $R\to\infty$, and satisfies $\|(\widetilde{H}_R)_{R\ge 1}\|_{\Var^r}<\infty$ $\mu$-a.e.\ for every $r>2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Simultaneous all-degree multilinear polynomial Carleson convergence]\label{thm:carleson}
+Under the hypotheses of Theorem~\ref{thm:hilbert-vr}, suppose $f_1,\ldots,f_k\in\DD_{\log}^\infty(X,\mu,\FF_\bullet)$. For every $Q\in\R[n]$ and $R\ge 1$, set
+\[
+ H_R^{\pm}(x;Q):=\sum_{1\le\pm n\le R} K(n)\,e(Q(n))\,\Delta_n(x), \qquad H_R(x;Q):=H_R^+(x;Q)+H_R^-(x;Q).
+\]
+Then there exists a single $\mu$-full-measure set $X_0\subseteq X$ such that for every $x\in X_0$ and every degree $d\ge 0$ simultaneously:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \textup{(Uniform Cauchy convergence over all polynomials of degree $\le d$.)}
+ \[
+  \lim_{R_1\to\infty}\sup_{R_2\ge R_1}\sup_{\substack{Q\in\R[n]\\ \deg Q\le d}} \left|H_{R_2}^\pm(x;Q)-H_{R_1}^\pm(x;Q)\right| = 0;
+ \]
+ in particular, for every real polynomial $Q\in\R[n]$ simultaneously, $\lim_{R\to\infty}H_R^\pm(x;Q)$ and $\lim_{R\to\infty}H_R(x;Q)$ exist.
+ \item \textup{(A.e.\ finiteness of the maximal multilinear polynomial Carleson operator.)}
+ \[
+  \sup_{R\ge 1}\sup_{\substack{Q\in\R[n]\\ \deg Q\le d}} \left|H_R^\pm(x;Q)\right| < \infty.
+ \]
+\end{enumerate}
+\end{theorem}
+
+Next we treat higher-dimensional $\Z^d$ Calder\'on--Zygmund singular integrals ($d\ge 1$). For $\bn=(n_1,\ldots,n_d)\in\Z^d$, write $\|\bn\|_\infty:=\max_{1\le q\le d}|n_q|$. Let $(X,\BB,\mu,\bT)$ be an invertible measure-preserving $\Z^d$-action (generated by commuting invertible transformations $T_1,\ldots,T_d$ with $\bT^{\bn}=T_1^{n_1}\cdots T_d^{n_d}$) admitting $d$ \emph{coordinate-directed filtrations} $\FF_\bullet^{(\cdot)}=\big((\FF_m^{(q)})_{m\in\Z}\big)_{q=1}^d$ such that for each $q\in\{1,\ldots,d\}$: $\FF_m^{(q)}\subseteq\FF_{m+1}^{(q)}$, $T_q^{-1}\FF_m^{(q)}=\FF_{m+1}^{(q)}$ (mod~$\mu$), $T_r^{-1}\FF_m^{(q)}=\FF_m^{(q)}$ for all $r\ne q$ (mod~$\mu$), $\bigvee_{m\in\Z}\FF_m^{(q)}=\BB$ (mod~$\mu$), and all $d$ filtrations share a common tail $\TT:=\bigcap_{m\in\Z}\FF_m^{(q)}$ (mod~$\mu$). (For example, any $\Z^d$-Bernoulli shift $(A^{\Z^d},\nu_0^{\otimes\Z^d})$ times an arbitrary $\Z^d$-system $(Z,\mathcal{Z},\eta)$ satisfies this with $\FF_m^{(q)}:=\sigma(x_{\mathbf{v}}:v_q\le m)\otimes\mathcal{Z}$ and $\TT=\{\emptyset,A^{\Z^d}\}\otimes\mathcal{Z}$.) For $p\in\{2,\infty\}$, define
+\[
+ \omega_p^{(d)}(f;m):=\max_{1\le q\le d}\left(\big\|f-\E[f\mid\FF_m^{(q)}]\big\|_{L^p}+\big\|\E[f\mid\FF_{-m}^{(q)}]-\E[f\mid\TT]\big\|_{L^p}\right),
+\]
+and let $\DD_{\log}^{p,(d)}(X,\mu,\FF_\bullet^{(\cdot)}):=\{f\in L^\infty:\|f\|_{\DD_{\log}^{p,(d)}}:=\|f\|_{L^\infty}+\sum_{L=0}^\infty(L+1)\omega_p^{(d)}(f;2^L)<\infty\}$.
+
+\begin{theorem}[Higher-dimensional $\Z^d$ multilinear Calder\'on--Zygmund singular integrals and multivariate Carleson operators]\label{thm:zd}
+Let $d\ge 1$, $k\ge 1$, let $(X,\BB,\mu,\bT)$ admit coordinate-directed filtrations $(\FF_m^{(q)})_{m\in\Z}$ ($1\le q\le d$) with common tail $\TT$, let $\mathbf{c}=(c_1,\ldots,c_k)\in(\Z\setminus\{0\})^k$ consist of pairwise distinct nonzero integers, and let $K:\Z^d\setminus\{0\}\to\C$ be any Calder\'on--Zygmund size-$d$ kernel satisfying $|K(\bn)|\le C_K\|\bn\|_\infty^{-d}$ for all $\bn\in\Z^d\setminus\{0\}$. For $R\ge 1$ and $Q\in\R[n_1,\ldots,n_d]$, set
+\[
+ H_R^{(d)}(x;Q):=\sum_{1\le\|\bn\|_\infty\le R} K(\bn)\,e(Q(\bn))\left(\prod_{j=1}^k f_j(\bT^{c_j\bn}x)-\prod_{j=1}^k\E[f_j\mid\TT](\bT^{c_j\bn}x)\right).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item If $f_1,\ldots,f_k\in\DD_{\log}^{2,(d)}$, then $H_R^{(d)}(x;0)$ converges $\mu$-a.e.\ and in $L^2$ as $R\to\infty$, satisfies $\|\sup_{R\ge 1}|H_R^{(d)}(\cdot;0)|\|_{L^2}\le C(d,k,\mathbf{c})C_K\prod_{j=1}^k\|f_j\|_{\DD_{\log}^{2,(d)}}$ for a constant $C(d,k,\mathbf{c})<\infty$ depending only on $d,k,\mathbf{c}$, and obeys $\E_\mu[\|(H_R^{(d)}(\cdot;0))_{R\ge 1}\|_{\Var^r}]<\infty$ for every $r>2$. In particular, if $\TT=\{\emptyset,X\}$ and $\sum_{\|\bn\|_\infty=m}K(\bn)=0$ for all $m\ge 1$ (e.g.\ any odd kernel $K(-\bn)=-K(\bn)$), then the raw principal-value singular integral $\sum_{1\le\|\bn\|_\infty\le R}K(\bn)\prod_{j=1}^k f_j(\bT^{c_j\bn}x)$ converges $\mu$-a.e.\ and has finite $r$-variation ($r>2$).
+ \item If $f_1,\ldots,f_k\in\DD_{\log}^{\infty,(d)}$, then on a single $\mu$-full-measure set $X_0\subseteq X$, simultaneously for every total degree $p_0\ge 0$,
+ \[
+  \lim_{R_1\to\infty}\sup_{R_2\ge R_1}\sup_{\substack{Q\in\R[n_1,\ldots,n_d]\\ \deg Q\le p_0}} \left|H_{R_2}^{(d)}(x;Q)-H_{R_1}^{(d)}(x;Q)\right|=0
+  \quad\text{and}\quad
+  \sup_{R\ge 1}\sup_{\substack{Q\in\R[n_1,\ldots,n_d]\\ \deg Q\le p_0}} \left|H_R^{(d)}(x;Q)\right|<\infty.
+ \]
+\end{enumerate}
+\end{theorem}
+
+We now turn to noncommutative finite von Neumann algebras $(\MM,\tau)$ (where $\tau$ is a faithful normal tracial state, $\1\in\MM$ is the multiplicative unit, $\|\cdot\|_\infty$ denotes the operator norm on $\MM$, and no separability, hyperfiniteness, or asymptotic abelianness is assumed) equipped with a $\tau$-preserving $*$-automorphism $\alpha\in\operatorname{Aut}(\MM,\tau)$ and a filtration $\MM_\bullet=(\MM_m)_{m\in\Z}$ with $\MM_m:=\alpha^m(\MM_0)$ generated by a unital von Neumann subalgebra $\MM_0\subseteq\MM$ ($\MM_0\subseteq\MM_1$, $\bigvee_{m\in\Z}\MM_m=\MM$ in the weak operator topology, and tail von Neumann subalgebra $\TT:=\bigcap_{m\in\Z}\MM_m$). Denote by $\E_m:\MM\to\MM_m$ and $\E_{\TT}:\MM\to\TT$ the unique $\tau$-preserving conditional expectations, and by $\PP(\MM)$ the projection lattice of $\MM$. Define $\omega_\infty(x;m):=\|x-\E_m[x]\|_\infty+\|\E_{-m}[x]-\E_{\TT}[x]\|_\infty$ and the noncommutative Log-Dini space $\DD_{\log}^\infty(\MM,\MM_\bullet):=\{x\in\MM:\|x\|_{\DD_{\log}^\infty}:=\|x\|_\infty+\sum_{L=0}^\infty(L+1)\omega_\infty(x;2^L)<\infty\}$.
+
+\begin{theorem}[Noncommutative multilinear ergodic Hilbert transforms and polynomial Carleson convergence]\label{thm:nc}
+Let $(\MM,\tau,\alpha,\MM_0)$ be a filtered finite von Neumann algebra with tail $\TT$, let $k\ge 1$, let $P_1,\ldots,P_k\in\Q[n]$ be admissible integer-valued polynomials, and let $K:\Z\setminus\{0\}\to\C$ satisfy $|K(n)|\le C_K/|n|$. For $x_1,\ldots,x_k\in\DD_{\log}^\infty(\MM,\MM_\bullet)$, $Q\in\R[n]$, and $R\ge 1$, set
+\begin{align*}
+ H_R^{\mathrm{nc},\pm}(Q)&:=\sum_{1\le\pm n\le R} K(n)\,e(Q(n))\left(\prod_{j=1}^k \alpha^{P_j(n)}(x_j) - \prod_{j=1}^k \alpha^{P_j(n)}(\E_{\TT}[x_j])\right),\\
+ H_R^{\mathrm{nc}}(Q)&:=H_R^{\mathrm{nc},+}(Q)+H_R^{\mathrm{nc},-}(Q),
+\end{align*}
+preserving the fixed left-to-right product order $j=1,\ldots,k$. Then for every $\varepsilon>0$, there exists a single projection $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon$ such that simultaneously for every degree $d\ge 0$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \textup{(Uniform two-sided almost uniform Cauchy convergence.)}
+ \[
+  \lim_{R_1\to\infty}\sup_{R_2\ge R_1}\sup_{\substack{Q\in\R[n]\\ \deg Q\le d}}
+  \left(\big\|(H_{R_2}^{\mathrm{nc},\pm}(Q)-H_{R_1}^{\mathrm{nc},\pm}(Q))e\big\|_\infty + \big\|e(H_{R_2}^{\mathrm{nc},\pm}(Q)-H_{R_1}^{\mathrm{nc},\pm}(Q))\big\|_\infty\right)=0;
+ \]
+ in particular, for every $Q\in\R[n]$ simultaneously, $H_R^{\mathrm{nc},\pm}(Q)e$ and $eH_R^{\mathrm{nc},\pm}(Q)$ converge in operator norm as $R\to\infty$.
+ \item \textup{(Finiteness of the noncommutative polynomial Carleson supremum on $e$.)}
+ \[
+  \sup_{R\ge 1}\sup_{\substack{Q\in\R[n]\\ \deg Q\le d}}\left(\big\|H_R^{\mathrm{nc},\pm}(Q)e\big\|_\infty+\big\|eH_R^{\mathrm{nc},\pm}(Q)\big\|_\infty\right)<\infty.
+ \]
+ \item If $\TT=\C\1$ (including quantum spin chains $\overline{\bigotimes}_\Z(M_m(\C),\mathrm{tr}_m)$ with normalized matrix trace $\mathrm{tr}_m$, $m\ge 2$, and the non-asymptotically-abelian free group factor $L(\mathbb{F}_\infty)$ with the free Bernoulli shift) and $K$ is odd, then the raw noncommutative principal-value $k$-linear Hilbert transform $\sum_{1\le|n|\le R}K(n)\prod_{j=1}^k\alpha^{P_j(n)}(x_j)$ converges two-sided almost uniformly (in the two-sided a.u.\ Cauchy sense of~\textup{(a)}) as $R\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpness counterexamples]\label{thm:sharpness}
+The structural hypotheses in Theorems~\ref{thm:hilbert-vr}--\ref{thm:nc} are sharp (and naive $L^\infty$ triangle-inequality approximation fails):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \textup{(Necessity of odd-kernel cancellation for the raw sum.)} On any $K$-system, for any $k\ge 1$, any admissible polynomials $P_1,\ldots,P_k$, $f_j\equiv 1$ ($f_j\in\DD_{\log}^\infty$), and the one-sided kernel $K(n)=\frac{1}{n}\1_{\{n\ge 1\}}$, the uncentered sum $\sum_{n=1}^R\frac{1}{n}\prod_{j=1}^k f_j(T^{P_j(n)}x)=\sum_{n=1}^R\frac{1}{n}=\log R+O(1)$ diverges everywhere, whereas $\sum_{1\le|n|\le R}\frac{1}{n}=0$ cancels identically.
+ \item \textup{(Necessity of pairwise non-constant polynomial differences.)} On the two-sided Bernoulli shift $(\{\pm 1\}^\Z,\mathrm{Unif}^{\otimes\Z},T)$ with coordinate projections $x\mapsto x_m$ ($m\in\Z$), uniform measure $\mathrm{Unif}$ on $\{\pm 1\}$, $k=2$, $K(n)=1/n$, and any constant shift $P_1(n)=n$, $P_2(n)=n+b$ ($b\in\Z$), taking $f_1(x):=x_0$ and $f_2(x):=x_{-b}$ (both in $\DD_{\log}^\infty$ with $\E[f_j\mid\TT]=0$) yields the one-sided centered sum $H_R^+(x)=\sum_{n=1}^R\frac{1}{n}\to+\infty$ everywhere, and taking $f_1(x):=1+x_0$ and $f_2(x):=1+x_{-b}$ (both in $\DD_{\log}^\infty$ with $\E[f_j\mid\TT]=1$) yields $H_R^+(x)=\sum_{n=1}^R\frac{1}{n}+2\sum_{n=1}^R\frac{x_n}{n}\to+\infty$ $\mu$-a.e., refuting one-sided convergence in Theorem~\ref{thm:hilbert-vr}\textup{(a)} for every constant difference $P_2-P_1\equiv b\in\Z$.
+ \item \textup{(Necessity of tail subtraction.)} There exists an invertible system with non-trivial tail $\TT$ (a Bernoulli shift crossed with an irrational rotation on $\T=\R/\Z$) and $f_1,f_2\in\DD_{\log}^\infty$ (measurable with respect to $\TT$) for which the one-sided uncentered sum $\sum_{n=1}^R\frac{1}{n}f_1(T^n x)f_2(T^{2n}x)$ diverges everywhere, while Theorem~\ref{thm:hilbert-vr} applies cleanly after subtracting $\E[f_1\mid\TT](T^n x)\E[f_2\mid\TT](T^{2n}x)$.
+ \item \textup{(Failure of naive $L^\infty$ approximation and necessity of operator-projection cutoffs.)} Because $\sum_{n=1}^R\frac{1}{n}=\Theta(\log R)\to\infty$, an $L^\infty$-norm perturbation $\delta>0$ of a single factor cannot be bounded via the triangle inequality uniformly in $R$. Moreover, in the noncommutative tensor Bernoulli shift on $\MM=\overline{\bigotimes}_\Z(M_2(\C),\mathrm{tr}_2)$ with $k=2$, $P_1(n)=n$, $P_2(n)=2n$, and $K(n)=1/n$, there exist finite-support observables $x_1,x_2\in\DD_{\log}^\infty(\MM,\MM_\bullet)$ (indeed $x_1=x_2$ supported on site $0$) for which the truncated bilinear Hilbert transforms $H_R^{\mathrm{nc}}(0)$ fail to converge in operator norm $\|\cdot\|_\infty$, showing that the projection cutoff $e\in\PP(\MM)$ in Theorem~\ref{thm:nc} cannot be removed.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Idea of the proof}\label{sec:idea}
+
+The core obstacle separating ergodic singular integrals from Ces\`aro ergodic averages is the logarithmic divergence $\sum_{n=1}^{R} 1/n = \log R + O(1)$, which prevents approximating arbitrary observables by finite-level truncations via the triangle inequality when no $k$-linear maximal singular integral inequality is available ($k \ge 3$). We overcome this barrier by a method we call \emph{multiscale martingale peeling}.
+
+First, Lemma~\ref{lem:shells} decomposes each Log-Dini observable $f_j$ into its tail conditional expectation $\E[f_j \mid \TT]$ plus symmetric two-sided dyadic filtration shells $\Delta_L f_j$ ($L \ge 0$), each $\FF_{2^L}$-measurable with $\E[\Delta_L f_j \mid \FF_{-2^L}] = 0$ and $\|\Delta_L f_j\|_{L^p} \le 2\omega_p(f_j; 2^{L-1})$ for $L \ge 1$ (with $\|\Delta_0 f_j\|_{L^p} \le 2\|f_j\|_{L^\infty}$). Telescoping $\Delta_n$ across the $k$ factors produces $k \cdot 2^{k-1}$ elementary products at each scale $L$, each containing at least one active shell factor.
+
+Second, we split each scale-$L$ singular integral at a scale-dependent horizon $N_L$: $N_L \asymp 2^L$ for Theorem~\ref{thm:hilbert-vr}, and the quadratic horizon $N_L \asymp 2^{2L}$ for Theorems~\ref{thm:carleson}--\ref{thm:nc}. On the near range $1 \le |n| < N_L$, the harmonic sum $\sum_{n=1}^{N_L-1} 1/n = O(L+1)$ is absorbed directly into the Log-Dini weight $(L+1)\omega_p(f_j; 2^{L-1})$ ($L \ge 1$) with no maximal inequality needed. On the far range $|n| \ge N_L$, pairwise non-constant polynomial differences separate the active trajectories by more than $2 \cdot 2^L$ (Lemma~\ref{lem:poly-sep}), so partitioning into $D_L = 2^{L+1}+1$ arithmetic residue classes turns the extremal active factor into an exact forward or reversed martingale difference sequence.
+
+Third, for Theorem~\ref{thm:hilbert-vr}, Doob's $L^2$ maximal inequality and a self-contained weak-$L^2$ L\'epingle $r$-variation inequality (Lemma~\ref{lem:lepingle}) give per-class bounds of order $D_L^{-1}\alpha_L$, so summing over the $D_L$ residue classes cancels $D_L$ cleanly. For the simultaneous polynomial Carleson bounds (Theorems~\ref{thm:carleson}--\ref{thm:nc}), the quadratic horizon $r \ge r_L \ge 2L+2$ makes the dyadic-block threshold-to-variance ratio satisfy $\eta_{L,r}^2 / (D_L^2\sigma^2) \gtrsim 2^{(r-L)/2}$, yielding a stretched-exponential Azuma margin $\exp(-2^{(r-L)/2}/512) \le \exp(-2^{r/4}/512)$ that beats the polynomial $\eta$-net of Lemma~\ref{lem:azuma-net}(b) across all dyadic blocks and all degrees simultaneously. Higher-dimensional $\Z^d$ singular integrals (Theorem~\ref{thm:zd}) reduce to this one-dimensional scheme by partitioning $\Z^d\setminus\{0\}$ into $d$ cones and summing hyperplane slabs along coordinate-directed filtrations; noncommutative convergence (Theorem~\ref{thm:nc}) preserves the exact left-to-right product order via the bimodule property of conditional expectations and replaces scalar Azuma with a self-contained tracial noncommutative Azuma--Hoeffding inequality (Lemma~\ref{lem:nc-azuma}).
+
+\section{Self-Contained Analytic, Probabilistic, and Noncommutative Engines}\label{sec:engines}
+
+Every auxiliary tool needed in Sections~\ref{sec:hilbert}--\ref{sec:nc} is proved completely from scratch below.
+
+\begin{lemma}[Doob $L^2$ maximal inequality and ten-line weak-$L^2$ L\'epingle $r$-variation inequality]\label{lem:lepingle}
+Let $N\ge 1$ and let $(M_0,M_1,\ldots,M_N)$ be a complex-valued $L^2$ martingale with respect to a filtration $(\GG_m)_{m=0}^N$ on a probability space $(\Omega,\mathcal{G},\Prob)$, with $M_0=0$ and increments $d_m:=M_m-M_{m-1}$ ($1\le m\le N$). Write $M^*:=\max_{0\le m\le N}|M_m|$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \textup{(Doob $L^2$ maximal inequality.)} $\|M^*\|_{L^2}\le 2\|M_N\|_{L^2}=2\big(\sum_{m=1}^N\|d_m\|_{L^2}^2\big)^{1/2}$.
+ \item \textup{($L^2$ disjoint-interval jump inequality.)} For any $\lambda>0$, let $N_\lambda(M)$ be the maximal integer $J\ge 0$ for which there exist disjoint index intervals $0\le s_1<t_1\le s_2<t_2\le\cdots\le s_J<t_J\le N$ with $|M_{t_j}-M_{s_j}|>\lambda$ for all $1\le j\le J$. Then
+ \[
+  \lambda^2\,\E[N_\lambda(M)]\le 4\,\|M_N\|_{L^2}^2.
+ \]
+ \item \textup{(Weak-$L^2$ and $L^1$ L\'epingle $r$-variation inequalities.)} For every $r>2$, setting $C_r:=16+\frac{4\cdot 2^{2r}}{2^{r-2}-1}$, we have
+ \[
+  \Prob\!\left(\big\|(M_m)_{m=0}^N\big\|_{\Var^r}>\alpha\right)\le\frac{C_r}{\alpha^2}\,\|M_N\|_{L^2}^2 \quad (\forall\,\alpha>0),
+  \qquad
+  \E\!\left[\big\|(M_m)_{m=0}^N\big\|_{\Var^r}\right]\le (1+C_r)\,\|M_N\|_{L^2}.
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For any $\lambda>0$, define the stopping time $\tau:=\min\{0\le m\le N:|M_m|>\lambda\}$ on $\{M^*>\lambda\}$ and $\tau:=N+1$ on $\{M^*\le\lambda\}$. Then $\{M^*>\lambda\}=\bigsqcup_{m=1}^N\{\tau=m\}$ (since $M_0=0$), and each event $E_m:=\{\tau=m\}=\{\max_{0\le j<m}|M_j|\le\lambda<|M_m|\}\in\GG_m$ satisfies $|M_m|>\lambda$ on $E_m$, and $\E[M_N\mid\GG_m]=M_m$ gives $\int_{E_m}|M_m|\,d\Prob=\int_{E_m}|\E[M_N\mid\GG_m]|\,d\Prob\le\int_{E_m}|M_N|\,d\Prob$. Summing over $m=1,\ldots,N$ yields $\lambda\,\Prob(M^*>\lambda)\le\int_{\{M^*>\lambda\}}|M_N|\,d\Prob$. Multiplying by $2$ and integrating $d\lambda$ over $(0,\infty)$ via Fubini gives
+\[
+ \E[(M^*)^2]=\int_0^\infty 2\lambda\,\Prob(M^*>\lambda)\,d\lambda\le 2\int_\Omega |M_N|\left(\int_0^{M^*}d\lambda\right)d\Prob=2\,\E[|M_N|\,M^*]\le 2\|M_N\|_{L^2}\|M^*\|_{L^2}.
+\]
+Dividing by $\|M^*\|_{L^2}$ (the case $\|M^*\|_{L^2}=0$ is trivial) yields $\|M^*\|_{L^2}\le 2\|M_N\|_{L^2}$. Orthogonality $\E[d_i\overline{d_j}]=0$ ($i<j$) gives $\|M_N\|_{L^2}^2=\sum_{m=1}^N\|d_m\|_{L^2}^2$.
+
+(b) Define greedy stopping times $\tau_0:=0$ and inductively $\tau_j:=\min(\{\tau_{j-1}<m\le N:|M_m-M_{\tau_{j-1}}|>\lambda/2\}\cup\{N\})$ for $j=1,\ldots,N$ (so $\tau_N=N$). We claim that $N_\lambda(M)$ is at most the number $K:=\#\{1\le j\le N:|M_{\tau_j}-M_{\tau_{j-1}}|>\lambda/2\}$ of greedy $(\lambda/2)$-jumps. Indeed, for any disjoint intervals $0\le s_1<t_1\le s_2<t_2\le\cdots\le s_J<t_J\le N$ with $|M_{t_r}-M_{s_r}|>\lambda$, each interval $(s_r,t_r]$ must contain at least one stopping time $\tau_j$ with $|M_{\tau_j}-M_{\tau_{j-1}}|>\lambda/2$: otherwise, letting $j$ be the largest index with $\tau_{j-1}\le s_r$, both $s_r$ and $t_r$ lie strictly before $\tau_j$ (or at $\tau_j=N$ with $|M_N-M_{\tau_{j-1}}|\le\lambda/2$), forcing $|M_{s_r}-M_{\tau_{j-1}}|\le\lambda/2$ and $|M_{t_r}-M_{\tau_{j-1}}|\le\lambda/2$, contradicting $|M_{t_r}-M_{s_r}|>\lambda$. Since the intervals $(s_r,t_r]$ are pairwise disjoint, $J\le K$, proving $N_\lambda(M)\le K$.
+
+For each $j\ge 1$, the stopped increment $D_j:=M_{\tau_j}-M_{\tau_{j-1}}=\sum_{m=1}^N \1_{\{\tau_{j-1}<m\le\tau_j\}}d_m$ has $\1_{\{\tau_{j-1}<m\le\tau_j\}}=\1_{\{\tau_{j-1}\le m-1\}}-\1_{\{\tau_j\le m-1\}}\in\GG_{m-1}$, and the sets $\{\tau_{j-1}<m\le\tau_j\}$ are pairwise disjoint across $j=1,\ldots,N$. By conditional orthogonality of $(d_m)_{m=1}^N$,
+\begin{align*}
+ \frac{\lambda^2}{4}\E[N_\lambda(M)]
+ &\le\frac{\lambda^2}{4}\E[K]
+  \le\E\!\left[\sum_{j=1}^N |D_j|^2\right] \\
+ &=\sum_{m=1}^N\E\!\left[\sum_{j=1}^N \1_{\{\tau_{j-1}<m\le\tau_j\}}|d_m|^2\right]
+  \le\sum_{m=1}^N\E[|d_m|^2]=\|M_N\|_{L^2}^2,
+\end{align*}
+which gives $\lambda^2\,\E[N_\lambda(M)]\le 4\|M_N\|_{L^2}^2$.
+
+(c) For any finite strictly increasing sequence $0\le m_0<m_1<\cdots<m_J\le N$, every nonzero increment satisfies $|M_{m_j}-M_{m_{j-1}}|\le 2M^*$. Grouping increments by dyadic range $2^k<|M_{m_j}-M_{m_{j-1}}|\le 2^{k+1}$ ($k\in\Z$, $2^k<2M^*$), at most $N_{2^k}(M)$ increments fall in level $k$, whence
+\[
+ \big\|(M_m)_{m=0}^N\big\|_{\Var^r}^r \le \sum_{k\in\Z:\,2^k<2M^*} 2^{(k+1)r}\,N_{2^k}(M).
+\]
+Fix $\alpha>0$ and split on the event $\{2M^*>\alpha\}$ versus $\{2M^*\le\alpha\}$. By (a) and Markov's inequality, $\Prob(2M^*>\alpha)\le\frac{4}{\alpha^2}\E[(M^*)^2]\le\frac{16}{\alpha^2}\|M_N\|_{L^2}^2$. On $\{2M^*\le\alpha\}$, the sum runs only over $k\in\Z$ with $2^k<\alpha$; letting $k_0:=\max\{k\in\Z:2^k<\alpha\}$ (so $2^{k_0}<\alpha$) and applying Markov's inequality plus (b) yields
+\begin{align*}
+ \Prob\!\left(\big\|(M_m)_{m=0}^N\big\|_{\Var^r}>\alpha,\,2M^*\le\alpha\right)
+ &\le \frac{1}{\alpha^r}\sum_{k=-\infty}^{k_0} 2^{(k+1)r}\,\E[N_{2^k}(M)]
+ \le \frac{4\cdot 2^r}{\alpha^r}\|M_N\|_{L^2}^2\sum_{k=-\infty}^{k_0} 2^{k(r-2)} \\
+ &= \frac{4\cdot 2^r}{\alpha^r}\|M_N\|_{L^2}^2\frac{2^{k_0(r-2)}}{1-2^{-(r-2)}}
+ \le \frac{4\cdot 2^{2r}}{(2^{r-2}-1)\alpha^2}\|M_N\|_{L^2}^2.
+\end{align*}
+Adding the two probabilities gives $\Prob(\|(M_m)_{m=0}^N\|_{\Var^r}>\alpha)\le\frac{C_r}{\alpha^2}\|M_N\|_{L^2}^2$. Finally, if $\|M_N\|_{L^2}=0$ then $M_m=0$ a.s.\ for all $m$; otherwise, writing $A:=\|M_N\|_{L^2}>0$,
+\[
+ \E\!\left[\big\|(M_m)_{m=0}^N\big\|_{\Var^r}\right]
+ =\int_0^\infty\Prob\!\left(\big\|(M_m)_{m=0}^N\big\|_{\Var^r}>\alpha\right)d\alpha
+ \le \int_0^A 1\,d\alpha + \int_A^\infty\frac{C_r A^2}{\alpha^2}\,d\alpha = (1+C_r)\|M_N\|_{L^2}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Complex scalar Azuma--Hoeffding and polynomial $\eta$-nets]\label{lem:azuma-net}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item Let $(d_1,\ldots,d_J)$ be a complex martingale difference sequence with respect to $(\GG_j)_{j=0}^J$ ($\E[d_j\mid\GG_{j-1}]=0$) satisfying $|d_j|\le c_j$ a.s., and set $\sigma^2:=\sum_{j=1}^J c_j^2>0$. Then for every $\eta>0$,
+ \[
+  \Prob\!\left(\left|\sum_{j=1}^J d_j\right|>\eta\right)\le 4\exp\!\left(-\frac{\eta^2}{4\sigma^2}\right).
+ \]
+ \item For integers $d\ge 1$, $p\ge 0$, $R\ge 1$, and real $\delta\in(0,1)$, write $M_{d,p}:=\binom{p+d}{d}$ for the number of monomials $\bn^{\boldsymbol{\alpha}}=n_1^{\alpha_1}\cdots n_d^{\alpha_d}$ with $|\boldsymbol{\alpha}|:=\alpha_1+\cdots+\alpha_d\le p$. There exists a finite set $\mathcal{N}\subset\R[n_1,\ldots,n_d]$ of real polynomials of total degree $\le p$ with cardinality
+ \[
+  |\mathcal{N}|\le \left(1+\frac{4\pi M_{d,p} R^p}{\delta}\right)^{M_{d,p}}
+ \]
+ such that for every $Q\in\R[n_1,\ldots,n_d]$ of total degree $\le p$, there exists $\widetilde{Q}\in\mathcal{N}$ satisfying
+ \[
+  \sup_{\bn\in\Z^d,\;\|\bn\|_\infty\le R}\big|e(Q(\bn))-e(\widetilde{Q}(\bn))\big|\le\delta.
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For real martingale differences $(u_j)_{j=1}^J$ with $|u_j|\le c_j$ and $\theta\in\R$, convexity of $s\mapsto e^{\theta s}$ on $[-c_j,c_j]$ gives $e^{\theta u_j}\le\frac{c_j+u_j}{2c_j}e^{\theta c_j}+\frac{c_j-u_j}{2c_j}e^{-\theta c_j}$ (trivially for $c_j=0$). Taking $\E[\,\cdot\mid\GG_{j-1}]$ uses $\E[u_j\mid\GG_{j-1}]=0$ to yield $\E[e^{\theta u_j}\mid\GG_{j-1}]\le\cosh(\theta c_j)\le e^{\theta^2 c_j^2/2}$ (since $\cosh t=\sum_{m=0}^\infty\frac{t^{2m}}{(2m)!}\le\sum_{m=0}^\infty\frac{t^{2m}}{2^m m!}=e^{t^2/2}$). Iterating gives $\E[\exp(\theta\sum_{j=1}^J u_j)]\le e^{\theta^2\sigma^2/2}$, and Markov's inequality at $\theta=\pm\lambda/\sigma^2$ yields $\Prob(|\sum_{j=1}^J u_j|>\lambda)\le 2e^{-\lambda^2/(2\sigma^2)}$. Applying this to $\operatorname{Re}d_j$ and $\operatorname{Im}d_j$ at $\lambda=\eta/\sqrt{2}$ gives $\Prob(|\sum_{j=1}^J d_j|>\eta)\le 4e^{-\eta^2/(4\sigma^2)}$.
+
+(b) Modulo $\Z$ in each coefficient (which leaves $e(Q(\bn))$ unchanged for $\bn\in\Z^d$), every $Q\in\R[n_1,\ldots,n_d]$ of total degree $\le p$ is represented by a coefficient vector in $[0,1)^{M_{d,p}}$. Partition $[0,1)$ into $L:=\lceil\frac{2\pi M_{d,p} R^p}{\delta}\rceil$ equal intervals of length $1/L$ and take their midpoints in each coordinate; this forms a grid $\mathcal{N}$ of size $L^{M_{d,p}}\le(1+\frac{4\pi M_{d,p} R^p}{\delta})^{M_{d,p}}$ (using $L\le 1+\frac{2\pi M_{d,p}R^p}{\delta}$). Every coefficient vector lies within $\frac{1}{2L}$ in $\ell^\infty$ of some $\widetilde{Q}\in\mathcal{N}$, so for all $\bn\in\Z^d$ with $\|\bn\|_\infty\le R$,
+\[
+ \big|e(Q(\bn))-e(\widetilde{Q}(\bn))\big|\le 2\pi|Q(\bn)-\widetilde{Q}(\bn)|\le 2\pi\cdot M_{d,p}R^p\cdot\frac{1}{2L}\le\delta. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Self-contained tracial noncommutative Azuma--Hoeffding inequality]\label{lem:nc-azuma}
+Let $(\MM,\tau)$ be a finite von Neumann algebra with faithful normal tracial state $\tau$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item \textup{(Kaplansky projection subadditivity.)} For any $p,q\in\PP(\MM)$, $\tau(\1-p\wedge q)\le\tau(\1-p)+\tau(\1-q)$; hence for any sequence $(p_n)_{n\ge 1}\subseteq\PP(\MM)$, $\tau(\1-\bigwedge_{n=1}^\infty p_n)\le\sum_{n=1}^\infty\tau(\1-p_n)$.
+ \item \textup{(Araki--Lieb--Thirring and Golden--Thompson.)} For all $A,B\in\MM^{\sa}$, $\tau(e^{A+B})\le\tau(e^A e^B)$.
+ \item \textup{(Dimension-free tracial noncommutative Azuma--Hoeffding.)} Let $\NN_0\subseteq\NN_1\subseteq\cdots\subseteq\NN_J\subseteq\MM$ be unital von Neumann subalgebras and let $d_j\in\NN_j$ ($1\le j\le J$) satisfy $\E_{\NN_{j-1}}[d_j]=0$ and $\|d_j\|_\infty\le c_j$, with $\sigma^2:=\sum_{j=1}^J c_j^2>0$. Set $M_J:=\sum_{j=1}^J d_j$. For every $\lambda>0$, the projection $p_\lambda:=\1_{(|M_J|\le\lambda)}\wedge\1_{(|M_J^*|\le\lambda)}\in\PP(\MM)$ satisfies
+ \[
+  \tau(\1-p_\lambda)\le 4\exp\!\left(-\frac{\lambda^2}{2\sigma^2}\right),
+  \qquad
+  \|M_J p_\lambda\|_\infty\le\lambda,
+  \qquad
+  \|p_\lambda M_J\|_\infty\le\lambda.
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $(\1-p)q=v|(\1-p)q|$ be the polar decomposition in $\MM$. Then $v^*v\le q$ is the support projection of $|(\1-p)q|$ (whose kernel equals $\ker((\1-p)q)=q^\perp\oplus(p\wedge q)$), so $v^*v=q-(p\wedge q)$, while $vv^*\le\1-p$ since the range of $(\1-p)q$ lies in $\operatorname{ran}(\1-p)$. By traciality, $\tau(q)-\tau(p\wedge q)=\tau(v^*v)=\tau(vv^*)\le\tau(\1-p)$, giving $\tau(\1-p\wedge q)\le\tau(\1-p)+\tau(\1-q)$. Induction and normality of $\tau$ along the decreasing net $\bigwedge_{n=1}^N p_n\downarrow\bigwedge_{n=1}^\infty p_n$ give countable subadditivity.
+
+(b) We first show $\tau((P^{1/2}QP^{1/2})^m)\le\tau(P^m Q^m)$ for all positive invertible $P,Q\in\MM$ and integers $m\ge 2$. Write $X:=P^{1/2}Q^{1/2}=U|X|$ ($U$ unitary) and $V:=|X|^{2m-1}U^*=W|V|$ with $W:=U^*$ and $|V|=U|X|^{2m-1}U^*$. Setting $p':=\frac{2m}{2m-1}$, we have $|V|^{p'}=U|X|^{2m}U^*=(P^{1/2}QP^{1/2})^m$. On the strip $\{z\in\C:0\le\operatorname{Re}z\le 1\}$, define the bounded holomorphic function
+\[
+ g(z):=\tau\big(W|V|^{p'(1-z/2)}P^{mz/2}Q^{mz/2}\big).
+\] On $\operatorname{Re}z=0$, by traciality $g(iy)=\tau(W|V|^{p'}|V|^{-ip'y/2}P^{imy/2}Q^{imy/2})=\tau(|V|^{p'}U_y)$ where $U_y:=|V|^{-ip'y/2}P^{imy/2}Q^{imy/2}W$ is unitary, so $|g(iy)|=|\tau(|V|^{p'}U_y)|\le\tau(|V|^{p'})$ by $L^2(\MM,\tau)$ Cauchy--Schwarz. On $\operatorname{Re}z=1$, factoring $g(1+iy)=\tau(A_y B_y)$ with $A_y:=W|V|^{p'/2}|V|^{-ip'y/2}P^{imy/2}$ and $B_y:=P^{m/2}Q^{m/2}Q^{imy/2}$ gives $\tau(A_y^*A_y)=\tau(A_y A_y^*)=\tau(|V|^{p'})$ and $\tau(B_y^*B_y)=\tau(B_y B_y^*)=\tau(P^m Q^m)$, hence $|g(1+iy)|\le\tau(|V|^{p'})^{1/2}\tau(P^m Q^m)^{1/2}$. At $z=1/m\in(0,1)$, $g(1/m)=\tau(VX)=\tau(|X|^{2m})=\tau(|V|^{p'})>0$. By Hadamard's three-lines theorem, $\tau(|V|^{p'})=g(1/m)\le\tau(|V|^{p'})^{1-1/(2m)}\tau(P^m Q^m)^{1/(2m)}$, so $\tau((P^{1/2}QP^{1/2})^m)\le\tau(P^m Q^m)$. Now for $A,B\in\MM^{\sa}$, set $S_m:=e^{A/(2m)}e^{B/m}e^{A/(2m)}$ and $T_m:=e^{(A+B)/m}$. Taylor expansion in the Banach algebra $\MM$ gives $\|S_m-T_m\|_\infty\le C(A,B)m^{-2}$ and $\max(\|S_m\|_\infty,\|T_m\|_\infty)\le e^{(\|A\|_\infty+\|B\|_\infty)/m}$, so telescoping $S_m^m-T_m^m=\sum_{r=0}^{m-1}S_m^r(S_m-T_m)T_m^{m-1-r}$ yields $\|S_m^m-e^{A+B}\|_\infty\le C(A,B)e^{\|A\|_\infty+\|B\|_\infty}/m\to 0$. Applying the $m$-th power bound to $P=e^{A/m},Q=e^{B/m}$ gives $\tau(S_m^m)\le\tau(e^A e^B)$; letting $m\to\infty$ proves $\tau(e^{A+B})\le\tau(e^A e^B)$.
+
+(c) First assume $d_j\in\NN_j^{\sa}$ and $\theta\in\R$. By spectral calculus on $[-c_j,c_j]$, $e^{\theta d_j}\le\cosh(|\theta|c_j)\1+\frac{\sinh(|\theta|c_j)}{|\theta|c_j}\theta d_j$ (interpreting $\frac{\sinh 0}{0}=1$). Taking $\E_{\NN_{j-1}}$ gives $\E_{\NN_{j-1}}[e^{\theta d_j}]\le\cosh(|\theta|c_j)\1\le e^{\theta^2 c_j^2/2}\1$. Applying (b) inductively along $M_j=M_{j-1}+d_j$:
+\[
+ \tau(e^{\theta M_j})\le\tau(e^{\theta M_{j-1}}e^{\theta d_j})=\tau\big(e^{\theta M_{j-1}}\E_{\NN_{j-1}}[e^{\theta d_j}]\big)\le e^{\theta^2 c_j^2/2}\tau(e^{\theta M_{j-1}}),
+\]
+so $\tau(e^{\theta M_J})\le e^{\theta^2\sigma^2/2}$. For any $\lambda>0$, Markov's inequality on $\1_{(M_J>\lambda)}\le e^{\theta(M_J-\lambda\1)}$ at $\theta=\lambda/\sigma^2$ (and on $-M_J$) yields $\tau(\1_{(|M_J|>\lambda)})\le 2e^{-\lambda^2/(2\sigma^2)}$. For general $d_j\in\NN_j$, pass to the $2\times 2$ Hermitian dilation $\widetilde{\MM}:=M_2(\MM)$ with tracial state $\widetilde{\tau}(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}):=\frac{1}{2}(\tau(a)+\tau(d))$, subalgebras $\widetilde{\NN}_j:=M_2(\NN_j)$, and self-adjoint martingale differences $\widetilde{d}_j:=\begin{pmatrix}0&d_j\\d_j^*&0\end{pmatrix}$ ($\|\widetilde{d}_j\|_\infty=\|d_j\|_\infty\le c_j$). Since $\widetilde{M}_J:=\sum_{j=1}^J\widetilde{d}_j=\begin{pmatrix}0&M_J\\M_J^*&0\end{pmatrix}$ has $|\widetilde{M}_J|=\operatorname{diag}(|M_J^*|,|M_J|)$, the self-adjoint bound gives
+\[
+ \frac{1}{2}\tau\big(\1_{(|M_J^*|>\lambda)}\big)+\frac{1}{2}\tau\big(\1_{(|M_J|>\lambda)}\big)=\widetilde{\tau}\big(\1_{(|\widetilde{M}_J|>\lambda)}\big)\le 2\exp\!\left(-\frac{\lambda^2}{2\sigma^2}\right).
+\]
+In the polar decomposition $M_J=U|M_J|$, $U\1_{(|M_J|>\lambda)}U^*=\1_{(|M_J^*|>\lambda)}$ for $\lambda>0$, so both traces are equal and $\le 2e^{-\lambda^2/(2\sigma^2)}$. By (a), $\tau(\1-p_\lambda)\le\tau(\1_{(|M_J|>\lambda)})+\tau(\1_{(|M_J^*|>\lambda)})\le 4e^{-\lambda^2/(2\sigma^2)}$, while $p_\lambda\le\1_{(|M_J|\le\lambda)}$ gives $\|M_J p_\lambda\|_\infty=\||M_J|p_\lambda\|_\infty\le\lambda$ and $p_\lambda\le\1_{(|M_J^*|\le\lambda)}$ gives $\|p_\lambda M_J\|_\infty=\|M_J^* p_\lambda\|_\infty\le\lambda$.
+\end{proof}
+
+\section{Multiscale Filtration Decomposition and Proof of Theorem~\ref{thm:hilbert-vr}}\label{sec:hilbert}
+
+We first record the exact properties of our two-sided symmetric filtration decomposition and polynomial separation thresholds.
+
+\begin{lemma}[Symmetric multiscale shell decomposition]\label{lem:shells}
+Let $(X,\BB,\mu,T)$ have a $T$-covariant filtration $(\FF_m)_{m\in\Z}$ with tail $\TT$, and let $f\in L^\infty(X,\mu)$. Define $f^{(-1)}:=\E[f\mid\TT]$, and for every integer $L\ge 0$ set
+\begin{align*}
+ f^{(L)}&:=\E[f\mid\FF_{2^L}]-\E[f\mid\FF_{-2^L}]+\E[f\mid\TT],\\
+ \mathring{f}^{(L)}&:=\E[f\mid\FF_{2^L}]-\E[f\mid\FF_{-2^L}], \qquad
+ \Delta_L f:=f^{(L)}-f^{(L-1)}.
+\end{align*}
+Then for every $L\ge 0$ and $p\in\{2,\infty\}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item $\|f^{(L)}\|_{L^\infty}\le 3\|f\|_{L^\infty}$, $\|\mathring{f}^{(L)}\|_{L^\infty}\le 2\|f\|_{L^\infty}$, and $f^{(L)}=\mathring{f}^{(L)}+\E[f\mid\TT]$.
+ \item Both $\mathring{f}^{(L)}$ and $\Delta_L f$ are $\FF_{2^L}$-measurable and satisfy $\E[\mathring{f}^{(L)}\mid\FF_{-2^L}]=\E[\Delta_L f\mid\FF_{-2^L}]=0$.
+ \item $\|\Delta_0 f\|_{L^p}\le 2\|f\|_{L^\infty}$, and for every $L\ge 1$, $\|\Delta_L f\|_{L^p}\le 2\,\omega_p(f;2^{L-1})$.
+ \item $\|f-f^{(L)}\|_{L^p}\le\omega_p(f;2^L)$. In particular, if $f\in\DD_{\log}^2(X,\mu,\FF_\bullet)$, then $f^{(L)}\to f$ both in $L^2(X,\mu)$ and $\mu$-a.e.\ as $L\to\infty$.
+\end{enumerate}
+The identical algebraic identities and $p=\infty$ bounds hold in any filtered finite von Neumann algebra $(\MM,\tau,\alpha,\MM_0)$ with $\E_m$ and $\E_{\TT}$ in place of $\E[\,\cdot\mid\FF_m]$ and $\E[\,\cdot\mid\TT]$.
+\end{lemma}
+
+\begin{proof}
+(a) Follows from $L^\infty$-contractivity of conditional expectations. (b) Since $\FF_{-2^L}\subseteq\FF_{2^L}$, $\mathring{f}^{(L)}$ is $\FF_{2^L}$-measurable with $\E[\mathring{f}^{(L)}\mid\FF_{-2^L}]=\E[f\mid\FF_{-2^L}]-\E[f\mid\FF_{-2^L}]=0$. For $L=0$, $\Delta_0 f=\mathring{f}^{(0)}$. For $L\ge 1$, $\Delta_L f=(\E[f\mid\FF_{2^L}]-\E[f\mid\FF_{2^{L-1}}])-(\E[f\mid\FF_{-2^L}]-\E[f\mid\FF_{-2^{L-1}}])$, which is $\FF_{2^L}$-measurable; applying $\E[\,\cdot\mid\FF_{-2^L}]$ yields $(\E[f\mid\FF_{-2^L}]-\E[f\mid\FF_{-2^L}])-(\E[f\mid\FF_{-2^L}]-\E[f\mid\FF_{-2^L}])=0$ because $\FF_{-2^L}\subseteq\FF_{-2^{L-1}}\subseteq\FF_{2^{L-1}}\subseteq\FF_{2^L}$.
+
+(c) For $L=0$, $\|\Delta_0 f\|_{L^p}\le\|\Delta_0 f\|_{L^\infty}\le 2\|f\|_{L^\infty}$. For $L\ge 1$, writing $u:=\E[f\mid\FF_{2^L}]-\E[f\mid\FF_{2^{L-1}}]=\E[f-\E[f\mid\FF_{2^{L-1}}]\mid\FF_{2^L}]$ and $v:=\E[f\mid\FF_{-2^{L-1}}]-\E[f\mid\FF_{-2^L}]=(I-\E[\,\cdot\mid\FF_{-2^L}])(\E[f\mid\FF_{-2^{L-1}}]-\E[f\mid\TT])$, contractivity of conditional expectations on $L^p$ gives $\|u\|_{L^p}\le\|f-\E[f\mid\FF_{2^{L-1}}]\|_{L^p}$ and $\|v\|_{L^p}\le 2\|\E[f\mid\FF_{-2^{L-1}}]-\E[f\mid\TT]\|_{L^p}$ (in fact $\|v\|_{L^2}\le\|\E[f\mid\FF_{-2^{L-1}}]-\E[f\mid\TT]\|_{L^2}$ by $L^2$ orthogonality), so $\|\Delta_L f\|_{L^p}\le\|u\|_{L^p}+\|v\|_{L^p}\le 2\omega_p(f;2^{L-1})$.
+
+(d) $f-f^{(L)}=(f-\E[f\mid\FF_{2^L}])+(\E[f\mid\FF_{-2^L}]-\E[f\mid\TT])$ gives $\|f-f^{(L)}\|_{L^p}\le\omega_p(f;2^L)$. When $f\in\DD_{\log}^2$, $\sum_{L=0}^\infty\|f-f^{(L)}\|_{L^2}\le\sum_{L=0}^\infty\omega_2(f;2^L)<\infty$, so $\sum_{L=0}^\infty|f-f^{(L)}|<\infty$ $\mu$-a.e.\ by monotone convergence and Cauchy--Schwarz, giving $f^{(L)}\to f$ $\mu$-a.e. The noncommutative proof for $p=\infty$ is verbatim.
+\end{proof}
+
+\begin{lemma}[Polynomial separation and far-range martingale peeling]\label{lem:poly-sep}
+Let $P_1,\ldots,P_k\in\Q[n]$ be admissible integer-valued polynomials. There exist an integer $n_0\ge 1$, a real constant $c_0\in(0,1]$, and a permutation $\sigma$ of $\{1,\ldots,k\}$ such that for every integer $n\ge n_0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+ \item Each $P_j$ is strictly monotone on $[n_0,\infty)$, so $|P_j(n+1)-P_j(n)|\ge 1$ for all $n\ge n_0$.
+ \item $P_{\sigma(1)}(n)<P_{\sigma(2)}(n)<\cdots<P_{\sigma(k)}(n)$ and $P_{\sigma(j+1)}(n)-P_{\sigma(j)}(n)\ge c_0 n$ for all $1\le j<k$.
+\end{enumerate}
+Consequently, for any integer $L\ge 0$ and any threshold $N_L\ge\max\!\left(n_0,\lceil\frac{4}{c_0}2^L\rceil\right)$, set $D_L:=2^{L+1}+1$. Suppose $S\subseteq\{1,\ldots,k\}$ is non-empty, $j_*\in S$ maximizes $\sigma^{-1}(j)$ over $j\in S$, and $(g_1,\ldots,g_k)$ are bounded observables such that:
+\begin{itemize}[leftmargin=1.8em]
+ \item for each $j\in S$, $g_j$ is $\FF_{2^L}$-measurable with $\E[g_j\mid\FF_{-2^L}]=0$;
+ \item for each $j\notin S$, $g_j$ is $\TT$-measurable.
+\end{itemize}
+Then for every residue class $b\in\{0,1,\ldots,D_L-1\}$, setting $n_m:=N_L+b+m D_L$ ($m\ge 0$) and $Y_m:=\prod_{j=1}^k g_j\circ T^{P_j(n_m)}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+ \item If $P_{j_*}$ is strictly increasing on $[n_0,\infty)$, then $(Y_m)_{m\ge 0}$ is a forward martingale difference sequence with respect to $\GG_m:=\FF_{P_{j_*}(n_m)+2^L}$ ($\E[Y_m\mid\GG_{m-1}]=0$ for all $m\ge 1$, and $\E[Y_0\mid\FF_{P_{j_*}(n_0)-2^L}]=0$).
+ \item If $P_{j_*}$ is strictly decreasing on $[n_0,\infty)$, then for every $M\ge 0$, the reversed sequence $(Y_{M-q})_{q=0}^M$ is a forward martingale difference sequence with respect to $\widetilde{\GG}_q:=\FF_{P_{j_*}(n_{M-q})+2^L}$ ($\E[Y_{M-q}\mid\widetilde{\GG}_{q-1}]=0$ for $1\le q\le M$, and $\E[Y_M\mid\FF_{P_{j_*}(n_M)-2^L}]=0$).
+\end{enumerate}
+Moreover, the exact same conclusions (a)--(b) hold in any filtered finite von Neumann algebra $(\MM,\tau,\alpha,\MM_0)$ for $Y_m:=\prod_{j=1}^k\alpha^{P_j(n_m)}(y_j)$ (preserving the left-to-right product order $j=1,\ldots,k$) when $y_j\in\MM_{2^L}$ with $\E_{-2^L}[y_j]=0$ for $j\in S$ and $y_j\in\TT$ for $j\notin S$.
+\end{lemma}
+
+\begin{proof}
+Every non-constant polynomial $Q\in\Q[n]$ has a nonzero leading coefficient $a_Q$ and eventually constant derivative sign, so for all sufficiently large $n\ge n_0$: (i) every $P_j$ is strictly monotone on $[n_0,\infty)$ (hence $|P_j(n+1)-P_j(n)|\ge 1$ because $P_j(\Z)\subseteq\Z$), and (ii) every pairwise difference $P_i-P_j$ ($i\ne j$) has fixed sign and satisfies $|P_i(n)-P_j(n)|\ge c_0 n$, where $c_0:=1$ if $k=1$ and $c_0:=\min(1,\frac{1}{2}\min_{i\ne j}|a_{P_i-P_j}|)>0$ if $k\ge 2$. Ordering $P_1,\ldots,P_k$ by their eventual values yields $\sigma$.
+
+Fix $L\ge 0$, $N_L\ge\max(n_0,\lceil\frac{4}{c_0}2^L\rceil)$, $D_L=2^{L+1}+1$, and $m\ge 0$. For every $j\in S\setminus\{j_*\}$, $P_j(n_m)\le P_{j_*}(n_m)-c_0 n_m\le P_{j_*}(n_m)-4\cdot 2^L$, so $P_j(n_m)+2^L\le P_{j_*}(n_m)-3\cdot 2^L<P_{j_*}(n_m)-2^L$, and hence $g_j\circ T^{P_j(n_m)}$ is $\FF_{P_{j_*}(n_m)-2^L}$-measurable. For $j\notin S$, $g_j\circ T^{P_j(n_m)}$ is $\TT$-measurable, hence also $\FF_{P_{j_*}(n_m)-2^L}$-measurable. Meanwhile, $g_{j_*}\circ T^{P_{j_*}(n_m)}$ is $\FF_{P_{j_*}(n_m)+2^L}$-measurable and satisfies $\E[g_{j_*}\circ T^{P_{j_*}(n_m)}\mid\FF_{P_{j_*}(n_m)-2^L}]=0$. Therefore $Y_m$ is $\FF_{P_{j_*}(n_m)+2^L}$-measurable and $\E[Y_m\mid\FF_{P_{j_*}(n_m)-2^L}]=0$ (in the noncommutative case, every factor both to the left and to the right of $j_*$ lies in $\MM_{P_{j_*}(n_m)-2^L}$, so the two-sided bimodule property of $\E_{P_{j_*}(n_m)-2^L}$ yields $\E_{P_{j_*}(n_m)-2^L}[Y_m]=0$ without commutativity).
+
+If $P_{j_*}$ is strictly increasing on $[n_0,\infty)$, then by (i), $P_{j_*}(n_m)-P_{j_*}(n_{m-1})\ge n_m-n_{m-1}=D_L=2^{L+1}+1$, so $P_{j_*}(n_{m-1})+2^L\le P_{j_*}(n_m)-2^L-1<P_{j_*}(n_m)-2^L$. Hence $\GG_{m-1}=\FF_{P_{j_*}(n_{m-1})+2^L}\subseteq\FF_{P_{j_*}(n_m)-2^L}$, proving (a) by the tower property. If $P_{j_*}$ is strictly decreasing on $[n_0,\infty)$, then $P_{j_*}(n_{M-(q-1)})+2^L\le P_{j_*}(n_{M-q})-D_L+2^L<P_{j_*}(n_{M-q})-2^L$, so $\widetilde{\GG}_{q-1}\subseteq\FF_{P_{j_*}(n_{M-q})-2^L}$, proving (b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hilbert-vr}]
+By replacing $P_j(n)$ with $\widetilde{P}_j(m):=P_j(-m)$ and $K(n)$ with $\widetilde{K}(m):=K(-m)$ (which preserves admissibility and $|\widetilde{K}(m)|\le C_K/m$), the negative half $H_R^-$ reduces identically to the positive half $H_R^+$. We therefore prove (a) and (b) for $H_R^+$.
+
+By homogeneity, assume without loss of generality that $\|f_j\|_{\DD_{\log}^2}\le 1$ (hence $\|f_j\|_{L^\infty}\le 1$) for all $1\le j\le k$ and $C_K=1$ (the case $C_K=0$ or some $\|f_j\|_{\DD_{\log}^2}=0$ is trivial). Using the symmetric shell approximations $f_j^{(L)}$ of Lemma~\ref{lem:shells}, set
+\[
+ \Delta_{L,n}(x):=\prod_{j=1}^k f_j^{(L)}(T^{P_j(n)}x) - \prod_{j=1}^k f_j^{(L-1)}(T^{P_j(n)}x) \qquad (L\ge 0,\ n\ge 1).
+\]
+By Lemma~\ref{lem:shells}(a),(d), for every fixed $n\ge 1$,
+\[
+ \left\|\Delta_n - \sum_{L=0}^M \Delta_{L,n}\right\|_{L^2}
+ = \left\|\prod_{j=1}^k f_j\circ T^{P_j(n)} - \prod_{j=1}^k f_j^{(M)}\circ T^{P_j(n)}\right\|_{L^2}
+ \le 3^{k-1}\sum_{j=1}^k \omega_2(f_j;2^M)\xrightarrow{M\to\infty}0,
+\]
+and the sum over $M\ge 0$ converges, so $\Delta_n(x)=\sum_{L=0}^\infty\Delta_{L,n}(x)$ both in $L^2(X,\mu)$ and $\mu$-a.e.\ for every $n\ge 1$. Write $H_R^{(L)}(x):=\sum_{n=1}^R K(n)\Delta_{L,n}(x)$.
+
+Fix $L\ge 0$. Telescoping across $i=1,\ldots,k$ gives
+\[
+ \Delta_{L,n}=\sum_{i=1}^k \left(\prod_{j<i} f_j^{(L-1)}\circ T^{P_j(n)}\right)(\Delta_L f_i\circ T^{P_i(n)})\left(\prod_{j>i} f_j^{(L)}\circ T^{P_j(n)}\right).
+\]
+For each $i\in\{1,\ldots,k\}$, substitute $f_j^{(L-1)}=\mathring{f}_j^{(L-1)}+\E[f_j\mid\TT]$ ($j<i$, with $\mathring{f}_j^{(-1)}:=0$) and $f_j^{(L)}=\mathring{f}_j^{(L)}+\E[f_j\mid\TT]$ ($j>i$). Expanding the $(k-1)$ binary choices writes $\Delta_{L,n}$ as a sum of $k\cdot 2^{k-1}$ elementary products $W_{L,n}^{(i,S)}:=\prod_{j=1}^k g_j\circ T^{P_j(n)}$ indexed by $i\in\{1,\ldots,k\}$ and subsets $S\subseteq\{1,\ldots,k\}$ containing $i$, where:
+\begin{itemize}[leftmargin=1.8em]
+ \item $g_i=\Delta_L f_i$ is $\FF_{2^L}$-measurable with $\E[g_i\mid\FF_{-2^L}]=0$ and $\|g_i\|_{L^2}\le \alpha_L$, where $\alpha_0:=2$ and $\alpha_L:=2\max_{1\le j\le k}\omega_2(f_j;2^{L-1})$ for $L\ge 1$;
+ \item for $j\in S\setminus\{i\}$, $g_j\in\{\mathring{f}_j^{(L-1)},\mathring{f}_j^{(L)}\}$ is $\FF_{2^L}$-measurable with $\E[g_j\mid\FF_{-2^L}]=0$ and $\|g_j\|_{L^\infty}\le 2$;
+ \item for $j\notin S$, $g_j=\E[f_j\mid\TT]$ is $\TT$-measurable with $\|g_j\|_{L^\infty}\le 1$.
+\end{itemize}
+In particular, every elementary product satisfies $\|W_{L,n}^{(i,S)}\|_{L^2}\le 2^{k-1}\alpha_L$ by $\mu$-invariance of $T$.
+
+Let $n_0,c_0$ be the constants from Lemma~\ref{lem:poly-sep}, and set the scale-$L$ horizon $N_L:=\max\!\left(n_0,\lceil\frac{4}{c_0}2^L\rceil\right)$ and modulus $D_L:=2^{L+1}+1$. Split the partial sum $S_R^{(i,S)}:=\sum_{n=1}^R K(n)W_{L,n}^{(i,S)}$ into its near part ($1\le n<N_L$) and far part ($N_L\le n\le R$):
+\[
+ S_R^{(i,S)} = S_{R,\mathrm{near}}^{(i,S)} + S_{R,\mathrm{far}}^{(i,S)},
+ \qquad S_{R,\mathrm{near}}^{(i,S)}:=\sum_{n=1}^{\min(R,N_L-1)} K(n)W_{L,n}^{(i,S)},
+ \qquad S_{R,\mathrm{far}}^{(i,S)}:=\sum_{n=N_L}^R K(n)W_{L,n}^{(i,S)}.
+\]
+
+\emph{Near-range bound.} Since $|K(n)|\le 1/n$ and $N_L\le C_1 2^L$ (with $C_1:=n_0+\frac{4}{c_0}+1$), both the maximal function and the $1$-variation (hence the $r$-variation for every $r>2$) of $(S_{R,\mathrm{near}}^{(i,S)})_{R\ge 1}$ are bounded pointwise by $\sum_{n=1}^{N_L-1}\frac{1}{n}|W_{L,n}^{(i,S)}|$, whose $L^2$-norm (and hence $L^1$-norm) is at most
+\begin{equation}\label{eq:near-l2}
+ \left(\sum_{n=1}^{N_L-1}\frac{1}{n}\right)\cdot 2^{k-1}\alpha_L \le \big(1+\log N_L\big)\,2^{k-1}\alpha_L \le C_2\,(L+1)\,2^{k-1}\alpha_L,
+\end{equation}
+where $C_2:=1+\log C_1+\log 2$. Moreover, $S_{R,\mathrm{near}}^{(i,S)}$ is constant for all $R\ge N_L$.
+
+\emph{Far-range bound.} Split $n\ge N_L$ into the $D_L$ residue classes $n_m=N_L+b+m D_L$ ($0\le b<D_L$, $m\ge 0$), writing $S_{R,\mathrm{far}}^{(i,S)}=\sum_{b=0}^{D_L-1} U_R^{(b)}$ where $U_R^{(b)}:=\sum_{m\ge 0:\,n_m\le R} K(n_m)W_{L,n_m}^{(i,S)}$. Fix $b\in\{0,\ldots,D_L-1\}$ and any $R_{\max}\ge N_L+D_L$, letting $M\ge 0$ be the largest index with $n_M\le R_{\max}$. Set $a_m:=K(n_m)W_{L,n_m}^{(i,S)}$. By Lemma~\ref{lem:poly-sep}, either $(a_m)_{m=0}^M$ is a forward martingale difference sequence (Case~A: $P_{j_*}$ increasing), or $(a_{M-q})_{q=0}^M$ is a forward martingale difference sequence (Case~B: $P_{j_*}$ decreasing). Note that the sum of squared $L^2$-norms across $0\le m\le M$ satisfies
+\begin{align*}
+ \sum_{m=0}^M \|a_m\|_{L^2}^2
+ &\le 4^{k-1}\alpha_L^2\sum_{m=0}^\infty\frac{1}{(N_L+m D_L)^2} \\
+ &\le 4^{k-1}\alpha_L^2\left(\frac{1}{N_L^2}+\int_0^\infty\frac{dt}{(N_L+t D_L)^2}\right)
+  = 4^{k-1}\alpha_L^2\left(\frac{1}{N_L^2}+\frac{1}{N_L D_L}\right).
+\end{align*}
+Since $N_L\ge\frac{4}{c_0}2^L\ge 2^{L+2}$ and $D_L=2^{L+1}+1$, we have $\frac{1}{N_L^2}+\frac{1}{N_L D_L}\le 2 D_L^{-2}$, whence
+\[
+ \left(\sum_{m=0}^M \|a_m\|_{L^2}^2\right)^{1/2}\le \sqrt{2}\,2^{k-1}D_L^{-1}\alpha_L.
+\]
+Let $Z_q$ ($0\le q\le M+1$, with $Z_0:=0$) denote the corresponding forward martingale ($Z_q=\sum_{m=0}^{q-1}a_m$ in Case~A; $Z_q=\sum_{m=M-q+1}^M a_m$ in Case~B). In Case~A, $U_{n_q}^{(b)}=Z_{q+1}$, while in Case~B, $U_{n_q}^{(b)}=Z_{M+1}-Z_{M-q}$. Hence in both cases:
+\begin{itemize}[leftmargin=1.8em]
+ \item $\max_{1\le R\le R_{\max}}|U_R^{(b)}|\le 2\max_{0\le q\le M+1}|Z_q|$, so Lemma~\ref{lem:lepingle}(a) gives $\|\max_{1\le R\le R_{\max}}|U_R^{(b)}|\|_{L^2}\le 4\|Z_{M+1}\|_{L^2}\le 4\sqrt{2}\,2^{k-1}D_L^{-1}\alpha_L$;
+ \item since $N_L\ge 4>1$ gives $U_1^{(b)}=0=Z_0$ and every increment $U_{R_2}^{(b)}-U_{R_1}^{(b)}$ equals $\pm(Z_{q_2}-Z_{q_1})$ in monotone order, we have $\|(U_R^{(b)})_{R=1}^{R_{\max}}\|_{\Var^r}=\|(Z_q)_{q=0}^{M+1}\|_{\Var^r}$, and Lemma~\ref{lem:lepingle}(c) gives $\E[\|(U_R^{(b)})_{R=1}^{R_{\max}}\|_{\Var^r}]\le (1+C_r)\sqrt{2}\,2^{k-1}D_L^{-1}\alpha_L$.
+\end{itemize}
+Letting $R_{\max}\to\infty$ by monotone convergence and summing over the $D_L$ residue classes $b=0,\ldots,D_L-1$ cancels the factor $D_L^{-1}$ identically:
+\begin{equation}\label{eq:far-l2}
+ \left\|\sup_{R\ge 1}|S_{R,\mathrm{far}}^{(i,S)}|\right\|_{L^2}\le 4\sqrt{2}\,2^{k-1}\alpha_L, \qquad
+ \E\!\left[\big\|(S_{R,\mathrm{far}}^{(i,S)})_{R\ge 1}\big\|_{\Var^r}\right]\le (1+C_r)\sqrt{2}\,2^{k-1}\alpha_L.
+\end{equation}
+Moreover, the identical argument on the tail $\sum_{n=R_1+1}^{R_2} K(n)W_{L,n}^{(i,S)}$ ($R_1\ge N_L$) replaces $N_L^{-1}$ by $R_1^{-1}$, giving
+\[
+ \left\|\sup_{R_2\ge R_1}\left|S_{R_2,\mathrm{far}}^{(i,S)}-S_{R_1,\mathrm{far}}^{(i,S)}\right|\right\|_{L^2}
+ \le 4\cdot 2^{k-1}\alpha_L\,D_L\left(\frac{1}{R_1^2}+\frac{1}{R_1 D_L}\right)^{1/2}\xrightarrow{R_1\to\infty}0,
+\]
+so $S_R^{(i,S)}$ converges both in $L^2$ and $\mu$-a.e.\ as $R\to\infty$ for every $(L,i,S)$.
+
+\emph{Summation over scales $L\ge 0$.} Combining~\eqref{eq:near-l2} and~\eqref{eq:far-l2} across the $k\cdot 2^{k-1}$ pairs $(i,S)$ yields
+\begin{align*}
+ \left\|\sup_{R\ge 1}|H_R^{(L)}|\right\|_{L^2}&\le C_3(k,P_1,\ldots,P_k)(L+1)\alpha_L,\\
+ \E\!\left[\big\|(H_R^{(L)})_{R\ge 1}\big\|_{\Var^r}\right]&\le C_4(r,k,P_1,\ldots,P_k)(L+1)\alpha_L.
+\end{align*}
+Now note that $\sum_{L=0}^\infty(L+1)\alpha_L=2+2\sum_{L=1}^\infty(L+1)\max_{1\le j\le k}\omega_2(f_j;2^{L-1})\le 2+4\sum_{j=1}^k\sum_{M=0}^\infty(M+1)\omega_2(f_j;2^M)\le 2+4k$. Therefore $\sum_{L=0}^\infty\sup_{R\ge 1}|H_R^{(L)}|\in L^2(X,\mu)$ (hence is finite $\mu$-a.e.) and $\sum_{L=0}^\infty\|(H_R^{(L)})_{R\ge 1}\|_{\Var^r}\in L^1(X,\mu)$. Since $H_R^+(x)=\sum_{L=0}^\infty H_R^{(L)}(x)$ holds $\mu$-a.e.\ for every $R\ge 1$ (as a finite sum over $1\le n\le R$), we obtain
+\[
+ \left\|\sup_{R\ge 1}|H_R^+|\right\|_{L^2}\le \sum_{L=0}^\infty\left\|\sup_{R\ge 1}|H_R^{(L)}|\right\|_{L^2}\le C(k,P_1,\ldots,P_k),
+\]
+uniform $\mu$-a.e.\ and $L^2$ convergence of $H_R^+$ as $R\to\infty$ (since each $H_R^{(L)}$ converges $\mu$-a.e.\ and in $L^2$ while the tail $\sum_{L>L_0}\sup_{R\ge 1}|H_R^{(L)}|\to 0$ in $L^2$ and $\mu$-a.e.), and by the triangle inequality for $\|\cdot\|_{\Var^r}$,
+\[
+ \E_\mu\!\left[\big\|(H_R^+)_{R\ge 1}\big\|_{\Var^r}\right]\le\sum_{L=0}^\infty\E_\mu\!\left[\big\|(H_R^{(L)})_{R\ge 1}\big\|_{\Var^r}\right]\le C(r,k,P_1,\ldots,P_k)<\infty,
+\]
+proving (a) and (b). Part (c) follows immediately because when $\TT=\{\emptyset,X\}$ (mod~$\mu$), $\E[f_j\mid\TT]=\int f_j\,d\mu$ is constant, so $\sum_{1\le|n|\le R}K(n)\prod_{j=1}^k\E[f_j\mid\TT](T^{P_j(n)}x)=(\prod_{j=1}^k\int f_j\,d\mu)\sum_{1\le|n|\le R}K(n)=0$ by oddness of $K$.
+\end{proof}
+
+\section{Simultaneous Multilinear Polynomial Carleson Convergence and \texorpdfstring{$\Z^d$}{Zd} Extensions}\label{sec:carleson-zd}
+
+\begin{proof}[Proof of Theorem~\ref{thm:carleson}]
+As before, replacing $P_j(n),K(n),Q(n)$ by $P_j(-m),K(-m),Q(-m)$ reduces $H_R^-(x;Q)$ identically to $H_R^+(x;Q)$. Assume by homogeneity that $\|f_j\|_{\DD_{\log}^\infty}\le 1$ ($1\le j\le k$) and $C_K=1$ (the case $C_K=0$ or some $\|f_j\|_{\DD_{\log}^\infty}=0$ is trivial). Define $\beta_0:=2$ and $\beta_L:=2\max_{1\le j\le k}\omega_\infty(f_j;2^{L-1})$ for $L\ge 1$, so $\sum_{L=0}^\infty(L+1)\beta_L\le 2+4k$. Because $f_j^{(L)}\to f_j$ in $L^\infty$, the expansion $\Delta_n(x)=\sum_{L=0}^\infty\Delta_{L,n}(x)=\sum_{L=0}^\infty\sum_{i=1}^k\sum_{S\ni i}W_{L,n}^{(i,S)}(x)$ holds $\mu$-a.e.\ with $\|W_{L,n}^{(i,S)}\|_{L^\infty}\le 2^{k-1}\beta_L$ for every $n\ge 1$.
+
+Fix a degree $d\ge 0$. For each $L\ge 0$, let $n_0,c_0$ be as in Lemma~\ref{lem:poly-sep}, let $D_L:=2^{L+1}+1$, and choose the \emph{quadratic} scale-$L$ horizon
+\[
+ r_L:=\min\!\left\{r\in\N : r\ge 2L+2\text{ and }2^r\ge\max\!\left(n_0,\left\lceil\frac{4}{c_0}2^L\right\rceil\right)\right\},
+ \qquad N_L:=2^{r_L}.
+\]
+Note that $r_L=2L+O(1)$ (specifically $2L+2\le r_L\le 2L+C_0$ for a constant $C_0$ depending only on $n_0,c_0$). Fix any pair $(i,S)$ with $i\in S\subseteq\{1,\ldots,k\}$, and set
+\[
+ S_R^{(i,S)}(x;Q):=\sum_{n=1}^R K(n)e(Q(n))W_{L,n}^{(i,S)}(x)
+\]
+(if $\beta_L=0$, then $W_{L,n}^{(i,S)}=0$ a.e.\ and there is nothing to prove, so assume $\beta_L>0$).
+
+\emph{Near range ($1\le n<N_L$).} Uniformly over all $R\ge 1$ and all $Q\in\R[n]$,
+\begin{equation}\label{eq:carl-near}
+ \sup_{R\ge 1}\sup_{Q\in\R[n]}\left|\sum_{n=1}^{\min(R,N_L-1)} K(n)e(Q(n))W_{L,n}^{(i,S)}(x)\right|
+ \le \left(\sum_{n=1}^{N_L-1}\frac{1}{n}\right)2^{k-1}\beta_L \le C_1\,(L+1)\,2^{k-1}\beta_L \qquad \mu\text{-a.e.}
+\end{equation}
+
+\emph{Far-range dyadic blocks ($2^r\le n<2^{r+1}$, $r\ge r_L$).} For each integer $r\ge r_L$, define the dyadic-block maximal Carleson oscillation
+\[
+ B_{L,r}^{(i,S)}(x):=\sup_{2^r\le R_1\le R_2<2^{r+1}}\sup_{\deg Q\le d}\left|\sum_{n=R_1}^{R_2} K(n)e(Q(n))W_{L,n}^{(i,S)}(x)\right|
+\]
+(strictly $\BB$-measurable since the finite sum is continuous in the coefficients of $Q$, so the supremum reduces to $\Q[n]$). Note that since $r\ge r_L\ge 2L+2$, we have $r-L\ge\frac{r}{2}+1\ge L+2$. Set the block threshold $\eta_{L,r}:=2^{-(r-L)/4}\,2^{k-1}\beta_L$. Take a polynomial net $\mathcal{N}_r\subset\R[n]$ of degree $\le d$ from Lemma~\ref{lem:azuma-net}(b) with $d_{\mathrm{var}}=1$, radius $2^{r+1}$, and accuracy $\delta_r:=\frac{1}{8}2^{-(r-L)/4}$, which has cardinality
+\[
+ |\mathcal{N}_r|\le \left(1+32\pi(d+1)2^{(r+1)d}2^{(r-L)/4}\right)^{d+1} \le \exp\!\big(C_d\,(r+1)\big)
+\]
+for a constant $C_d$ depending only on $d$. Because $\sum_{n=2^r}^{2^{r+1}-1}|K(n)|\,|W_{L,n}^{(i,S)}(x)|\le 2\cdot 2^{k-1}\beta_L$ $\mu$-a.e., approximating any $Q$ ($\deg Q\le d$) by $\widetilde{Q}\in\mathcal{N}_r$ incurs error at most $2\cdot 2^{k-1}\beta_L\cdot\delta_r=\frac{1}{4}\eta_{L,r}$. Moreover, writing $\sum_{n=R_1}^{R_2}=\sum_{n=2^r}^{R_2}-\sum_{n=2^r}^{R_1-1}$, the event $\{B_{L,r}^{(i,S)}>\eta_{L,r}\}$ is contained in
+\[
+ \bigcup_{\widetilde{Q}\in\mathcal{N}_r}\;\bigcup_{R=2^r}^{2^{r+1}-1}\;\bigcup_{b=0}^{D_L-1}
+ \left\{\left|\sum_{\substack{2^r\le n\le R\\ n\equiv b\pmod{D_L}}} K(n)e(\widetilde{Q}(n))W_{L,n}^{(i,S)}(x)\right| > \frac{\eta_{L,r}}{4 D_L}\right\}.
+\]
+For each fixed $(\widetilde{Q},R,b)$ (noting that if $\{2^r\le n\le R:n\equiv b\pmod{D_L}\}$ is empty then the sum is $0$ and contributes probability $0$), by Lemma~\ref{lem:poly-sep} (using $N_L\le 2^r$), the summands $d_m:=K(n_m)e(\widetilde{Q}(n_m))W_{L,n_m}^{(i,S)}$ form a forward or reversed martingale difference sequence with $|d_m|\le 2^{-r}\cdot 2^{k-1}\beta_L$ and at most $\lceil 2^r/D_L\rceil\le 2\cdot 2^r/D_L$ terms (as $D_L=2^{L+1}+1\le 2^{r_L}\le 2^r$). Hence the variance proxy satisfies
+\[
+ \sigma^2 \le \frac{2\cdot 2^r}{D_L}\cdot 2^{-2r}\,4^{k-1}\beta_L^2 = 2\cdot 2^{-r}D_L^{-1}\,4^{k-1}\beta_L^2.
+\]
+Applying Lemma~\ref{lem:azuma-net}(a) at threshold $\lambda=\frac{\eta_{L,r}}{4 D_L}$ gives
+\[
+ \frac{\lambda^2}{4\sigma^2} \ge \frac{2^{-(r-L)/2}}{128\,D_L\,2^{-r}} = \frac{2^{r/2+L/2}}{128(2^{L+1}+1)} \ge \frac{2^{(r-L)/2}}{512},
+\]
+since $2^{L+1}+1\le 4\cdot 2^L$. Summing over $\widetilde{Q}\in\mathcal{N}_r$, $R\in[2^r,2^{r+1}-1]$, and $b\in\{0,\ldots,D_L-1\}$ yields
+\begin{equation}\label{eq:carl-prob}
+ \mu\!\left(B_{L,r}^{(i,S)}>\eta_{L,r}\right)
+ \le 4\,|\mathcal{N}_r|\cdot 2^r\cdot D_L\cdot \exp\!\left(-\frac{2^{(r-L)/2}}{512}\right)
+ \le 4\exp\!\left(C'_d(r+1) - \frac{2^{r/4}}{512}\right),
+\end{equation}
+because $r-L\ge r/2$ and $D_L\le 2^r$. Notice that for every fixed $d\ge 0$, the right-hand side of~\eqref{eq:carl-prob} is summable over all pairs $(L,r)$ with $L\ge 0$ and $r\ge r_L$: indeed, each $r\ge 2$ admits at most $\lfloor r/2\rfloor$ integers $L\ge 0$ with $r_L\le r$, so
+\[
+ \sum_{L=0}^\infty\sum_{r=r_L}^\infty \mu\!\left(B_{L,r}^{(i,S)}>\eta_{L,r}\right)
+ \le \sum_{r=2}^\infty 2r\exp\!\left(C'_d(r+1) - \frac{2^{r/4}}{512}\right)<\infty.
+\]
+
+By the Borel--Cantelli lemma, there exists a $\mu$-full-measure set $X_d\subseteq X$ such that for every $x\in X_d$, there is a finite index $R_*(x,d)\ge 1$ with $B_{L,r}^{(i,S)}(x)\le\eta_{L,r}=2^{-(r-L)/4}\,2^{k-1}\beta_L$ for all $(L,i,S)$ and all $r\ge r_L$ satisfying $r\ge R_*(x,d)$. Since only finitely many pairs $(L,r)$ satisfy $r_L\le r<R_*(x,d)$ (as $r_L\ge 2L+2$), the total far-range oscillation satisfies
+\[
+ \sum_{L=0}^\infty\sum_{r=r_L}^\infty\sum_{i=1}^k\sum_{S\ni i} B_{L,r}^{(i,S)}(x) < \infty \qquad (\forall\,x\in X_d),
+\]
+because for $r\ge R_*(x,d)$ we have $\sum_{r=r_L}^\infty 2^{-(r-L)/4}\le 8\cdot 2^{-(r_L-L)/4}\le 8\cdot 2^{-L/4}$ and $\sum_{L=0}^\infty 2^{-L/4}\beta_L<\infty$.
+
+Now fix $x$ in the single $\mu$-full-measure set $X_0\subseteq\bigcap_{d=0}^\infty X_d$ on which the countable family of $\mu$-a.e.\ identities $\Delta_n=\sum_{L,i,S}W_{L,n}^{(i,S)}$ and pointwise bounds $|W_{L,n}^{(i,S)}|\le 2^{k-1}\beta_L$ also hold and any $d\ge 0$. For any $1\le R_1\le R_2$ and $\deg Q\le d$, decomposing $[R_1,R_2]$ into near terms ($n<N_L$) and dyadic blocks $[2^r,2^{r+1})$ gives:
+\begin{itemize}[leftmargin=1.8em]
+ \item \emph{Finiteness (b):} Combining~\eqref{eq:carl-near} with the finite sum of $B_{L,r}^{(i,S)}(x)$ over all $(L,r,i,S)$ shows $\sup_{R\ge 1}\sup_{\deg Q\le d}|H_R^+(x;Q)|\le C_1 k 4^{k-1}\sum_{L=0}^\infty(L+1)\beta_L+\sum_{L,r,i,S}B_{L,r}^{(i,S)}(x)<\infty$.
+ \item \emph{Uniform Cauchy convergence (a):} Given $\varepsilon>0$, choose $L_0$ so large that $C_1 k 4^{k-1}\sum_{L>L_0}(L+1)\beta_L<\varepsilon/2$. Then choose $r_1\ge\max(R_*(x,d),r_{L_0})$ large enough that the far-range sum $\sum_{L=0}^\infty\sum_{r=\max(r_L,r_1)}^\infty\sum_{i,S}B_{L,r}^{(i,S)}(x)$ is less than $\varepsilon/2$. For all $R_2\ge R_1\ge 2^{r_1}$ and all $\deg Q\le d$, every scale $L\le L_0$ has $N_L\le 2^{r_{L_0}}\le R_1$ (hence zero near-range contribution on $[R_1,R_2]$), while all scales $L>L_0$ contribute at most $\varepsilon/2$ from their near ranges and all far-range blocks with $r\ge r_1$ contribute at most $\varepsilon/2$. Thus $\sup_{R_2\ge R_1}\sup_{\deg Q\le d}|H_{R_2}^+(x;Q)-H_{R_1}^+(x;Q)|<\varepsilon$, completing the proof.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zd}]
+Partition $\Z^d\setminus\{0\}$ into $d$ disjoint cones $C_1,\ldots,C_d$ by setting
+\[
+ C_q:=\big\{\bn=(n_1,\ldots,n_d)\in\Z^d\setminus\{0\}: |n_q|=\|\bn\|_\infty,\ |n_r|<|n_q|\text{ for all }1\le r<q\big\}
+ \quad (1\le q\le d).
+\]
+Then $H_R^{(d)}(x;Q)=\sum_{q=1}^d\big(H_R^{(q,+)}(x;Q)+H_R^{(q,-)}(x;Q)\big)$, where $H_R^{(q,\pm)}(x;Q)$ restricts the sum to $\{\bn\in C_q:1\le\pm n_q\le R\}$. Leaving $\bT$ and the filtrations $(\FF_m^{(q)})$ unchanged and substituting $\tilde{\bn}:=-\bn$ (which maps $\{\bn\in C_q:-R\le n_q\le -1\}$ bijectively onto $\{\tilde{\bn}\in C_q:1\le\tilde{n}_q\le R\}$), $\tilde{c}_j:=-c_j\in\Z\setminus\{0\}$ (still pairwise distinct and nonzero), $\widetilde{K}(\tilde{\bn}):=K(-\tilde{\bn})$, and $\widetilde{Q}(\tilde{\bn}):=Q(-\tilde{\bn})$ reduces $H_R^{(q,-)}(x;Q)$ identically to $H_R^{(q,+)}(x;Q)$. It therefore suffices to prove both (a) and (b) for $H_R^{(q,+)}(x;Q)$ on a single cone $C_q$ ($1\le q\le d$). By homogeneity, assume without loss of generality that $\|f_j\|_{\DD_{\log}^{p,(d)}}\le 1$ (hence $\|f_j\|_{L^\infty}\le 1$) for all $1\le j\le k$ and $C_K=1$ (with $p=2$ for (a) and $p=\infty$ for (b); the zero cases $C_K=0$ or some $\|f_j\|_{\DD_{\log}^{p,(d)}}=0$ are trivial).
+
+Fix $q\in\{1,\ldots,d\}$. For every $s\ge 1$, define the $q$-th hyperplane slab $S_{q,s}:=\{\bn\in C_q:n_q=s\}$. Every $\bn\in S_{q,s}$ satisfies $\|\bn\|_\infty=s$ and $|n_r|\le s$ for all $r\ne q$, so $|S_{q,s}|\le (2s+1)^{d-1}\le (3s)^{d-1}$. Since $|K(\bn)|\le s^{-d}$ on $S_{q,s}$, the $\ell^1$ slab weight obeys
+\begin{equation}\label{eq:slab-weight}
+ \sum_{\bn\in S_{q,s}}|K(\bn)| \le (3s)^{d-1}\cdot s^{-d} = 3^{d-1}\,s^{-1} \qquad (\forall\,s\ge 1).
+\end{equation}
+On cone $C_q$, we telescope $\Delta_{\bn}(x):=\prod_{j=1}^k f_j(\bT^{c_j\bn}x)-\prod_{j=1}^k\E[f_j\mid\TT](\bT^{c_j\bn}x)$ using the $q$-th coordinate filtration $(\FF_m^{(q)})_{m\in\Z}$: set $f_j^{(q,-1)}:=\E[f_j\mid\TT]$, $f_j^{(q,L)}:=\E[f_j\mid\FF_{2^L}^{(q)}]-\E[f_j\mid\FF_{-2^L}^{(q)}]+\E[f_j\mid\TT]$, and $\Delta_L^{(q)}f_j:=f_j^{(q,L)}-f_j^{(q,L-1)}$. Because $T_r^{-1}\FF_m^{(q)}=\FF_m^{(q)}$ for all $r\ne q$ and $T_q^{-1}\FF_m^{(q)}=\FF_{m+1}^{(q)}$, for every $\bn\in S_{q,s}$ (which has $n_q=s$) and every $g\in L^\infty(\FF_{2^L}^{(q)})$ with $\E[g\mid\FF_{-2^L}^{(q)}]=0$, the shifted observable $g\circ\bT^{c_j\bn}$ is $\FF_{c_j s+2^L}^{(q)}$-measurable and satisfies $\E[g\circ\bT^{c_j\bn}\mid\FF_{c_j s-2^L}^{(q)}]=0$, depending only on the slab coordinate $s=n_q$.
+
+Expanding each $L$-th shell into $k\cdot 2^{k-1}$ elementary products $W_{L,\bn}^{(i,S)}$ (with $i\in S\subseteq\{1,\ldots,k\}$) and summing over $\bn\in S_{q,s}$ yields the slab sum
+\[
+ Y_{L,s}^{(i,S)}(x;Q):=\sum_{\bn\in S_{q,s}} K(\bn)\,e(Q(\bn))\,W_{L,\bn}^{(i,S)}(x).
+\]
+By~\eqref{eq:slab-weight}, $\|f_j\|_{L^\infty}\le 1$, and Minkowski's inequality, for $p\in\{2,\infty\}$,
+\[
+ \big\|Y_{L,s}^{(i,S)}(\cdot;Q)\big\|_{L^p} \le \left(\sum_{\bn\in S_{q,s}}|K(\bn)|\right)\sup_{\bn\in S_{q,s}}\big\|W_{L,\bn}^{(i,S)}\big\|_{L^p}
+ \le 3^{d-1}\,s^{-1}\cdot 2^{k-1}\gamma_{p,L},
+\]
+where $\gamma_{p,0}:=2$ and $\gamma_{p,L}:=2\max_j\omega_p^{(d)}(f_j;2^{L-1})$ ($L\ge 1$), so $\sum_{L=0}^\infty(L+1)\gamma_{p,L}\le 2+4k$. Moreover, since $c_1,\ldots,c_k\in\Z\setminus\{0\}$ are distinct, letting $j_*\in S$ maximize $c_j$ over $j\in S$, Lemma~\ref{lem:poly-sep} (applied to the linear polynomials $P_j(s)=c_j s$, with $n_0=1,c_0=1$) shows that for every $s\ge N_L$ and every residue class $b\bmod D_L$ ($D_L=2^{L+1}+1$), the slab sums $Y_{L,s}^{(i,S)}(\cdot;Q)$ form a forward (if $c_{j_*}>0$) or reversed (if $c_{j_*}<0$) martingale difference sequence in $s$ with respect to $(\FF_{c_{j_*}s+2^L}^{(q)})$.
+
+Therefore:
+\begin{itemize}[leftmargin=1.8em]
+ \item \emph{Proof of (a):} With $Q\equiv 0$ and $p=2$, the near-range sum ($1\le s<N_L$) has $L^2$-norm at most $3^{d-1}(\sum_{s=1}^{N_L-1}s^{-1})2^{k-1}\gamma_{2,L}\le C(d,k)(L+1)\gamma_{2,L}$, and the far-range martingale sum ($s\ge N_L$) obeys the exact Doob $L^2$ maximal bound and weak-$L^2$/$L^1$ L\'epingle $r$-variation bound from the proof of Theorem~\ref{thm:hilbert-vr} (with $3^{d-1}$ in place of $1$). Summing over $(L,i,S)$ and the $2d$ half-cones proves (a). When $\TT=\{\emptyset,X\}$ and $\sum_{\|\bn\|_\infty=m}K(\bn)=0$ for all $m\ge 1$, the subtracted constant tail vanishes identically on every shell $\|\bn\|_\infty=m$, hence on every cube $1\le\|\bn\|_\infty\le R$.
+ \item \emph{Proof of (b):} With $p=\infty$ and fixed total degree $p_0\ge 0$ (assuming $\gamma_{\infty,L}>0$, the case $\gamma_{\infty,L}=0$ being trivial), set the scaled block threshold $\eta_{L,r}:=3^{d-1}2^{-(r-L)/4}2^{k-1}\gamma_{\infty,L}$ and take the multivariate polynomial net $\mathcal{N}_r\subset\R[n_1,\ldots,n_d]$ of total degree $\le p_0$ from Lemma~\ref{lem:azuma-net}(b) on $\bn\in\Z^d$, $\|\bn\|_\infty\le 2^{r+1}$ with $\delta_r=\frac{1}{8}2^{-(r-L)/4}$, which has cardinality $|\mathcal{N}_r|\le\exp(C_{d,p_0}(r+1))$ (incurring net error $\le 2\cdot 3^{d-1}2^{k-1}\gamma_{\infty,L}\delta_r=\frac{1}{4}\eta_{L,r}$). On each dyadic block $2^r\le s<2^{r+1}$ ($r\ge r_L$), the slab martingale differences $Y_{L,s}^{(i,S)}(\cdot;\widetilde{Q})$ have $|Y_{L,s}^{(i,S)}|\le 3^{d-1} 2^{-r}2^{k-1}\gamma_{\infty,L}$, so $3^{d-1}$ cancels in $\lambda^2/(4\sigma^2)$ and Lemma~\ref{lem:azuma-net}(a) produces the identical stretched-exponential probability bound $4\exp(C'_{d,p_0}(r+1)-2^{r/4}/512)$. As in Theorem~\ref{thm:carleson}, empty residue-class sums $\{2^r\le s\le R:s\equiv b\pmod{D_L}\}$ contribute $0$, each dyadic-block Carleson oscillation is strictly $\BB$-measurable via reduction to $\Q[n_1,\ldots,n_d]$, and intersecting with the single $\mu$-full-measure set where the countable shell identities and $L^\infty$ bounds hold pointwise, Borel--Cantelli across all $(L,r)$ and all $p_0\ge 0$ summed over the $2d$ half-cones proves (b). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Noncommutative Multilinear Ergodic Hilbert Transforms and Carleson Operators}\label{sec:nc}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nc}]
+Again the negative half $H_R^{\mathrm{nc},-}(Q)$ reduces to $H_R^{\mathrm{nc},+}(Q)$ by replacing $P_j(n),K(n),Q(n)$ with $P_j(-m),K(-m),Q(-m)$, and intersecting the resulting two projections (each of complement trace $<\varepsilon/2$) via Lemma~\ref{lem:nc-azuma}(a) yields a single projection $e$ controlling both halves simultaneously. We therefore construct $e\in\PP(\MM)$ with $\tau(\1-e)<\varepsilon/2$ controlling $H_R^{\mathrm{nc},+}(Q)$.
+
+Assume by homogeneity that $\|x_j\|_{\DD_{\log}^\infty}\le 1$ ($1\le j\le k$) and $C_K=1$ (the case $C_K=0$ or some $\|x_j\|_{\DD_{\log}^\infty}=0$ is trivial), and set $\beta_0:=2$ and $\beta_L:=2\max_{1\le j\le k}\omega_\infty(x_j;2^{L-1})$ for $L\ge 1$, so $\sum_{L=0}^\infty(L+1)\beta_L\le 2+4k$. By Lemma~\ref{lem:shells}, the symmetric truncations $x_j^{(L)}=\mathring{x}_j^{(L)}+\E_{\TT}[x_j]$ satisfy $x_j^{(L)}\to x_j$ in operator norm $\|\cdot\|_\infty$. Preserving the fixed left-to-right product order $j=1,\ldots,k$, expand each shell difference $\Delta_{L,n}^{\mathrm{nc}}:=\prod_{j=1}^k\alpha^{P_j(n)}(x_j^{(L)})-\prod_{j=1}^k\alpha^{P_j(n)}(x_j^{(L-1)})$ as a sum of $k\cdot 2^{k-1}$ ordered products $W_{L,n}^{(i,S)}:=\prod_{j=1}^k\alpha^{P_j(n)}(y_j)$ ($i\in S\subseteq\{1,\ldots,k\}$), where $y_i=\Delta_L x_i\in\MM_{2^L}$ ($\E_{-2^L}[y_i]=0$, $\|y_i\|_\infty\le\beta_L$), $y_j\in\{\mathring{x}_j^{(L-1)},\mathring{x}_j^{(L)}\}$ for $j\in S\setminus\{i\}$ ($\|y_j\|_\infty\le 2$), and $y_j=\E_{\TT}[x_j]\in\TT$ for $j\notin S$ ($\|y_j\|_\infty\le 1$). Thus $\|W_{L,n}^{(i,S)}\|_\infty\le 2^{k-1}\beta_L$ and the operator-norm series $\Delta_n^{\mathrm{nc}}=\sum_{L=0}^\infty\sum_{i,S}W_{L,n}^{(i,S)}$ converges absolutely for every $n\ge 1$.
+
+Let $n_0,c_0$ be as in Lemma~\ref{lem:poly-sep}, let $D_L:=2^{L+1}+1$, and define $r_L:=\min\{r\in\N:r\ge 2L+2,\ 2^r\ge\max(n_0,\lceil\frac{4}{c_0}2^L\rceil)\}$ and $N_L:=2^{r_L}$ as in Section~\ref{sec:carleson-zd}. For each degree $d\ge 0$, each $L\ge 0$, and each $r\ge r_L$, if $\beta_L=0$ we simply set $q_{d,L,r}:=\1$ (since $W_{L,n}^{(i,S)}=0$ identically). Otherwise ($\beta_L>0$), for each $(i,S)$ let $\eta_{L,r}:=2^{-(r-L)/4}\,2^{k-1}\beta_L$ and take the degree-$d$ polynomial net $\mathcal{N}_{d,r}$ on $[1,2^{r+1}]$ with accuracy $\delta_r=\frac{1}{8}2^{-(r-L)/4}$ from Lemma~\ref{lem:azuma-net}(b), so $|\mathcal{N}_{d,r}|\le\exp(C_d(r+1))$. For every $\widetilde{Q}\in\mathcal{N}_{d,r}$, every $R\in[2^r,2^{r+1}-1]$, and every $b\in\{0,\ldots,D_L-1\}$, Lemma~\ref{lem:poly-sep} shows that the partial sum
+\[
+ M(\widetilde{Q},R,b):=\sum_{\substack{2^r\le n\le R\\ n\equiv b\pmod{D_L}}} K(n)e(\widetilde{Q}(n))W_{L,n}^{(i,S)}
+\]
+is a forward or reversed noncommutative martingale sum with variance proxy $\sigma^2\le 2\cdot 2^{-r}D_L^{-1}\,4^{k-1}\beta_L^2$ (if the index set is empty, $M(\widetilde{Q},R,b)=0$ and we take $p:=\1$). Applying Lemma~\ref{lem:nc-azuma}(c) at threshold $\lambda=\frac{\eta_{L,r}}{4 D_L}$ yields a projection $p(d,L,r,i,S,\widetilde{Q},R,b)\in\PP(\MM)$ such that
+\[
+ \|M(\widetilde{Q},R,b)p\|_\infty\le\frac{\eta_{L,r}}{4 D_L}, \qquad \|p M(\widetilde{Q},R,b)\|_\infty\le\frac{\eta_{L,r}}{4 D_L},
+\]
+and $\tau(\1-p)\le 4\exp\!\left(-\frac{2^{(r-L)/2}}{256}\right)$ (since $\lambda^2/(2\sigma^2)\ge 2^{(r-L)/2}/256$). Intersecting over all $\widetilde{Q}\in\mathcal{N}_{d,r}$, $R\in[2^r,2^{r+1}-1]$, $b\in\{0,\ldots,D_L-1\}$, and all $k\cdot 2^{k-1}$ pairs $(i,S)$ via Lemma~\ref{lem:nc-azuma}(a) yields a single projection $q_{d,L,r}\in\PP(\MM)$ satisfying
+\[
+ \tau(\1-q_{d,L,r}) \le 4k\,2^{k-1}\,|\mathcal{N}_{d,r}|\cdot 2^r\cdot D_L\cdot \exp\!\left(-\frac{2^{(r-L)/2}}{256}\right)
+ \le 4k\,2^{k-1}\exp\!\left(C'_d(r+1)-\frac{2^{r/4}}{256}\right),
+\]
+and on which, by the net approximation error $\frac{1}{4}\eta_{L,r}$ and $\sum_{n=R_1}^{R_2}=\sum_{n=2^r}^{R_2}-\sum_{n=2^r}^{R_1-1}$, every $(i,S)$, every $2^r\le R_1\le R_2<2^{r+1}$, and every $Q\in\R[n]$ of degree $\le d$ obey
+\begin{equation}\label{eq:nc-block}
+ \left\|\left(\sum_{n=R_1}^{R_2}K(n)e(Q(n))W_{L,n}^{(i,S)}\right)q_{d,L,r}\right\|_\infty \le \eta_{L,r},
+ \qquad
+ \left\|q_{d,L,r}\left(\sum_{n=R_1}^{R_2}K(n)e(Q(n))W_{L,n}^{(i,S)}\right)\right\|_\infty \le \eta_{L,r}.
+\end{equation}
+
+Since $\sum_{L=0}^\infty\sum_{r=r_L}^\infty\tau(\1-q_{d,L,r})<\infty$ for each fixed $d\ge 0$, choose an integer $r_*(d)\ge 2$ so large that
+\[
+ \sum_{L=0}^\infty\sum_{r=\max(r_L,r_*(d))}^\infty \tau(\1-q_{d,L,r}) < \frac{\varepsilon}{2^{d+2}}.
+\]
+Define the single universal projection
+\[
+ e:=\bigwedge_{d=0}^\infty\;\bigwedge_{L=0}^\infty\;\bigwedge_{r=\max(r_L,r_*(d))}^\infty q_{d,L,r}\in\PP(\MM).
+\]
+By Lemma~\ref{lem:nc-azuma}(a), $\tau(\1-e)<\sum_{d=0}^\infty\frac{\varepsilon}{2^{d+2}}=\frac{\varepsilon}{2}$.
+
+Now fix any degree $d\ge 0$. For every $L\ge 0$ and $r\ge\max(r_L,r_*(d))$, since $e\le q_{d,L,r}$,~\eqref{eq:nc-block} holds with $e$ in place of $q_{d,L,r}$. Moreover, for the finitely many pairs $(L,r)$ with $r_L\le r<r_*(d)$ (note $2L+2\le r_L<r_*(d)$ forces $L<\frac{1}{2}r_*(d)$), the trivial operator-norm bound on $[2^r,2^{r+1})$ is at most $2\cdot 2^{k-1}\beta_L$, and the near-range sum ($1\le n<N_L$) satisfies the deterministic operator-norm bound $\sum_{n=1}^{N_L-1}\frac{1}{n}\|W_{L,n}^{(i,S)}\|_\infty\le C_1(L+1)2^{k-1}\beta_L$ uniformly in $Q\in\R[n]$.
+\begin{itemize}[leftmargin=1.8em]
+ \item \emph{Finiteness (b):} Summing the near-range bounds, the finitely many blocks with $r<r_*(d)$, and the convergent series $\sum_{L=0}^\infty\sum_{r\ge\max(r_L,r_*(d))}2^{-(r-L)/4}\,2^{k-1}\beta_L\le 8\cdot 2^{k-1}\sum_{L=0}^\infty 2^{-L/4}\beta_L<\infty$ yields $\sup_{R\ge 1}\sup_{\deg Q\le d}(\|H_R^{\mathrm{nc},+}(Q)e\|_\infty+\|e H_R^{\mathrm{nc},+}(Q)\|_\infty)<\infty$.
+ \item \emph{Uniform Cauchy convergence (a):} Given $\delta>0$, choose $L_0$ so that $2C_1 k 4^{k-1}\sum_{L>L_0}(L+1)\beta_L<\delta/2$, and choose $r_1\ge\max(r_*(d),r_{L_0})$ so that $2k 4^{k-1}\sum_{L=0}^\infty\sum_{r\ge\max(r_L,r_1)}2^{-(r-L)/4}\beta_L<\delta/2$. Then for all $R_2\ge R_1\ge 2^{r_1}$ and all $Q\in\R[n]$ with $\deg Q\le d$, every scale $L\le L_0$ has $N_L\le 2^{r_{L_0}}\le R_1$, so the total near-range contribution on $[R_1,R_2]$ comes solely from $L>L_0$ (bounded by $\delta/2$), while all dyadic blocks in $[R_1,R_2]$ have $r\ge r_1$ (bounded by $\delta/2$). Hence $\|(H_{R_2}^{\mathrm{nc},+}(Q)-H_{R_1}^{\mathrm{nc},+}(Q))e\|_\infty+\|e(H_{R_2}^{\mathrm{nc},+}(Q)-H_{R_1}^{\mathrm{nc},+}(Q))\|_\infty<\delta$. Because $\MM$ is norm-complete, $H_R^{\mathrm{nc},+}(Q)e$ and $eH_R^{\mathrm{nc},+}(Q)$ converge in operator norm for every $Q\in\R[n]$ simultaneously.
+ \item \emph{Part (c):} When $\TT=\C\1$, $\E_{\TT}[x_j]=\tau(x_j)\1$ is scalar, so for odd $K$ the subtracted constant sum $\sum_{1\le|n|\le R}K(n)\prod_{j=1}^k\tau(x_j)\1=0$ vanishes identically. That the tensor Bernoulli spin chain $\overline{\bigotimes}_\Z(M_m(\C),\mathrm{tr}_m)$ and the free Bernoulli shift on $L(\mathbb{F}_\infty)$ satisfy $\TT=\C\1$ follows immediately because finite-site elements $y\in\MM_{[-M,M]}$ are trace-independent of $\MM_{-K}$ for $K>M$, hence $\E_{\TT}[y]=\lim_{K\to\infty}\E_{-K}[y]=\tau(y)\1$ in $L^2(\MM,\tau)$, and weak*-density of finite-site elements yields $\TT=\C\1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Sharpness Counterexamples (Theorem~\ref{thm:sharpness})}\label{sec:sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpness}]
+(a) For $f_j\equiv 1$, $\prod_{j=1}^k f_j(T^{P_j(n)}x)=1$ identically, so the uncentered one-sided sum equals $\sum_{n=1}^R\frac{1}{n}\ge\log(R+1)\to+\infty$, whereas the two-sided principal-value sum $\sum_{1\le|n|\le R}\frac{1}{n}=0$ cancels identically.
+
+(b) On $(X,\mu,T)=(\{\pm 1\}^\Z,\mathrm{Unif}^{\otimes\Z},T)$ with $(Tx)_j=x_{j+1}$, let $b\in\Z$, $P_1(n)=n$, $P_2(n)=n+b$, and $K(n)=1/n$. First, taking $f_1(x):=x_0$ and $f_2(x):=x_{-b}$ (both in $\DD_{\log}^\infty$ with $\E[f_j\mid\TT]=0$) gives $f_1(T^n x)f_2(T^{n+b}x)=x_n^2=1$ and $\Delta_n(x)=1-0=1$ identically, so the one-sided centered sum equals $H_R^+(x)=\sum_{n=1}^R\frac{1}{n}\to+\infty$ everywhere. Likewise, taking $f_1(x):=1+x_0$ and $f_2(x):=1+x_{-b}$ (both in $\DD_{\log}^\infty$ with $\E[f_j\mid\TT]=1$) gives $\Delta_n(x)=(1+x_n)^2-1=1+2x_n$; hence the one-sided centered sum equals
+\[
+ H_R^+(x)=\sum_{n=1}^R\frac{1}{n} + 2\sum_{n=1}^R\frac{x_n}{n},
+\]
+where $\sum_{n=1}^R\frac{x_n}{n}$ converges a.e.\ (as an i.i.d.\ $L^2$-bounded martingale) while $\sum_{n=1}^R\frac{1}{n}\to+\infty$, so $H_R^+(x)\to+\infty$ $\mu$-a.e., refuting Theorem~\ref{thm:hilbert-vr}(a) for every constant difference $P_2-P_1\equiv b\in\Z$.
+
+(c) Let $(X,\mu,T):=(\{\pm 1\}^\Z\times\T,\mathrm{Unif}^{\otimes\Z}\otimes m_\T,T_{\mathrm{shift}}\times R_\alpha)$, where $R_\alpha(z)=z+\alpha\pmod 1$ with $\alpha\in\R\setminus\Q$, equipped with $\FF_m:=\sigma(x_j:j\le m)\otimes\BB(\T)$ and tail $\TT=\{\emptyset,\{\pm 1\}^\Z\}\otimes\BB(\T)$. Set $f_1(x,z):=e(2z)$ and $f_2(x,z):=e(-z)$; both are $\TT$-measurable, so $\omega_\infty(f_j;m)=0$ for all $m\ge 0$ and $f_1,f_2\in\DD_{\log}^\infty$. Then $f_1(T^n(x,z))f_2(T^{2n}(x,z))=e(2(z+n\alpha))e(-(z+2n\alpha))=e(z)$ is independent of $n$, so the uncentered one-sided sum $\sum_{n=1}^R\frac{1}{n}f_1(T^n(x,z))f_2(T^{2n}(x,z))=e(z)\sum_{n=1}^R\frac{1}{n}$ has modulus $\sum_{n=1}^R\frac{1}{n}\to+\infty$ everywhere, whereas subtracting $\E[f_1\mid\TT](T^n(x,z))\E[f_2\mid\TT](T^{2n}(x,z))$ yields $H_R^+\equiv 0$.
+
+(d) The logarithmic divergence $\sum_{n=1}^R\frac{1}{n}\ge\log(R+1)$ shows directly that perturbing $f_1$ by a constant $\delta>0$ shifts $\sum_{n=1}^R\frac{1}{n}f_1(T^n x)f_2(T^{2n}x)$ by $\delta\sum_{n=1}^R\frac{1}{n}f_2(T^{2n}x)$, whose triangle-inequality upper bound $\delta\|f_2\|_\infty\sum_{n=1}^R\frac{1}{n}\to+\infty$ cannot be made small uniformly in $R$. For the noncommutative operator-norm obstruction, let $(\MM,\tau,\alpha)$ be the tensor Bernoulli shift on $\MM=\overline{\bigotimes}_{m\in\Z}(M_2(\C),\mathrm{tr}_2)$ with $\MM_m:=\overline{\bigotimes}_{j\le m}M_2(\C)$, and let $u:=\operatorname{diag}(1,-1)\in M_2(\C)$ placed at coordinate $0$, so $u=u^*$, $u^2=\1$, $\tau(u)=0$, and $u\in\DD_{\log}^\infty(\MM,\MM_\bullet)$ ($\omega_\infty(u;m)=0$ for all $m\ge 1$). Take $k=2$, $P_1(n)=n$, $P_2(n)=2n$, $x_1=x_2=u$, and $K(n)=1/n$. The operators $\alpha^m(u)$ ($m\in\Z$) pairwise commute and generate the abelian von Neumann subalgebra $L^\infty(\{\pm 1\}^\Z,\mathrm{Unif}^{\otimes\Z})$ inside $\MM$, on which $\alpha^m(u)$ corresponds to the coordinate function $\omega_m\in\{\pm 1\}$. Hence for any $R_2>R_1\ge 1$,
+\[
+ \big\|H_{R_2}^{\mathrm{nc}}(0)-H_{R_1}^{\mathrm{nc}}(0)\big\|_\infty
+ = \sup_{\omega\in\{\pm 1\}^\Z}\left|\sum_{R_1<|n|\le R_2}\frac{\omega_n\,\omega_{2n}}{n}\right|.
+\]
+Choose signs $\omega_m\in\{\pm 1\}$ explicitly by $\omega_m:=+1$ for all $m\ge 0$ and $\omega_m:=(-1)^{\nu_2(|m|)+1}$ for all $m\le -1$, where $\nu_2(t)$ is the $2$-adic valuation of $t\ge 1$ (so $\nu_2(2|n|)=\nu_2(|n|)+1$, giving $\omega_n\omega_{2n}=-1$ for every $n\le -1$ and $\omega_n\omega_{2n}=+1$ for every $n\ge 1$). For this configuration $\omega\in\{\pm 1\}^\Z$, $\frac{\omega_n\omega_{2n}}{n}=\frac{1}{|n|}>0$ for all $n\in\Z\setminus\{0\}$, whence
+\[
+ \big\|H_{R_2}^{\mathrm{nc}}(0)-H_{R_1}^{\mathrm{nc}}(0)\big\|_\infty \ge 2\sum_{n=R_1+1}^{R_2}\frac{1}{n} \xrightarrow{R_2\to\infty}+\infty
+\]
+for every fixed $R_1\ge 1$. Therefore $(H_R^{\mathrm{nc}}(0))_{R\ge 1}$ is not Cauchy in operator norm, proving that the projection cutoff $e\in\PP(\MM)$ in Theorem~\ref{thm:nc} is indispensable.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Carleson66}
+L.~Carleson,
+\emph{On convergence and growth of partial sums of Fourier series},
+Acta Math.\ \textbf{116} (1966), 135--157.
+
+\bibitem{Cotlar55}
+M.~Cotlar,
+\emph{A unified theory of Hilbert transforms and ergodic theorems},
+Rev.\ Mat.\ Cuyana \textbf{1} (1955), 105--167.
+
+\bibitem{Demeter07}
+C.~Demeter,
+\emph{Pointwise convergence of the ergodic bilinear Hilbert transform},
+Illinois J.\ Math.\ \textbf{51} (2007), 1123--1158.
+
+\bibitem{HongLiaoWang21}
+G.~Hong, B.~Liao, and S.~Wang,
+\emph{Noncommutative maximal ergodic inequalities associated with doubling conditions},
+Duke Math.\ J.\ \textbf{170} (2021), 205--246.
+
+\bibitem{JungeXu07}
+M.~Junge and Q.~Xu,
+\emph{Noncommutative maximal ergodic theorems},
+J.\ Amer.\ Math.\ Soc.\ \textbf{20} (2007), 385--439.
+
+\bibitem{Krause22}
+B.~Krause,
+\emph{Discrete Analogues in Harmonic Analysis: Bourgain, Stein, and Beyond},
+Graduate Studies in Mathematics, vol.~224, American Mathematical Society, Providence, RI, 2022.
+
+\bibitem{KrauseMirekTao22}
+B.~Krause, M.~Mirek, and T.~Tao,
+\emph{Pointwise ergodic theorems for non-conventional bilinear polynomial averages},
+Ann.\ of Math.\ (2) \textbf{195} (2022), 997--1109.
+
+\bibitem{KrauseRoos22}
+B.~Krause and J.~Roos,
+\emph{Discrete analogues of maximally modulated singular integrals of Stein--Wainger type},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{25} (2023), 3893--3917.
+
+\bibitem{Lacey00}
+M.~Lacey,
+\emph{The bilinear maximal functions map into $L^p$ for $2/3<p\le 1$},
+Ann.\ of Math.\ (2) \textbf{151} (2000), 35--57.
+
+\bibitem{LaceyThiele97}
+M.~Lacey and C.~Thiele,
+\emph{$L^p$ estimates on the bilinear Hilbert transform for $2<p<\infty$},
+Ann.\ of Math.\ (2) \textbf{146} (1997), 693--724.
+
+\bibitem{LaceyThiele99}
+M.~Lacey and C.~Thiele,
+\emph{On Calder\'on's conjecture},
+Ann.\ of Math.\ (2) \textbf{149} (1999), 475--496.
+
+\bibitem{Lie09}
+V.~Lie,
+\emph{The (weak-$L^2$) boundedness of the quadratic Carleson operator},
+Geom.\ Funct.\ Anal.\ \textbf{19} (2009), 457--497.
+
+\bibitem{Lie20}
+V.~Lie,
+\emph{The polynomial Carleson operator},
+Ann.\ of Math.\ (2) \textbf{192} (2020), 47--163.
+
+\bibitem{MirekTrojan16}
+M.~Mirek and B.~Trojan,
+\emph{Discrete maximal functions in higher dimensions and applications to ergodic theory},
+Amer.\ J.\ Math.\ \textbf{138} (2016), 1495--1532.
+
+\end{thebibliography}
+
+\end{document}
