@@ -1,0 +1,237 @@
+version: v0.4
+project:
+  name: "Multilinear Ergodic Singular Integrals and Polynomial Carleson Operators for Log-Dini Filtered Observables"
+  description: >-
+    Proves all five main theorems (Theorems 1.2, 1.3, 1.4, 1.5, and 1.6,
+    comprising 13 compared declarations) of version 1 of the paper in Lean 4
+    and Mathlib with zero custom Lean axioms (10 declarations unconditional;
+    the 3 declarations of Theorem 1.5 take Umegaki (1954) tau-preserving
+    conditional expectations as supplied structure fields of FilteredFiniteVNA,
+    which are not formalized here),
+    for admissible integer-valued polynomials, discrete size-1 and size-d
+    Calderon-Zygmund kernels, covariant and coordinate-directed filtrations,
+    and Log-Dini observables in D_log^2 or D_log^infty (with odd or
+    shell-canceling kernels and trivial tail for raw principal-value
+    convergence): pointwise and L^2 convergence, one-sided L^2 maximal bounds,
+    finite L^1 r-variation (r > 2), and raw K-system principal-value
+    convergence (Theorem 1.2); simultaneous all-degree multilinear polynomial
+    Carleson uniform Cauchy convergence and a.e. maximal finiteness (Theorem
+    1.3); higher-dimensional Z^d multilinear Calderon-Zygmund singular
+    integrals and multivariate polynomial Carleson operators along distinct
+    nonzero integer dilations (Theorem 1.4); noncommutative multilinear
+    polynomial Carleson two-sided almost uniform convergence, raw
+    principal-value convergence, and the dense trace-independence trivial-tail
+    criterion in filtered finite von Neumann algebras with supplied Umegaki
+    tau-preserving conditional expectations (Theorem 1.5); and all four
+    sharpness counterexamples including existence of a noncommutative filtered
+    finite von Neumann algebra counterexample to operator-norm Cauchy
+    convergence (Theorem 1.6).
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DS, math.CA, math.OA, math.PR]
+  msc2020: [37A30, 42B20, 46L55, 60G42]
+sources:
+- title: "Multilinear Ergodic Singular Integrals and Polynomial Carleson Operators Converge Pointwise and Noncommutatively for Log-Dini Filtered Observables"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25868137"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25868137
+  relationship: formalizes
+  note: "Version 1, January 1, 2027, DOI 10.5281/zenodo.25868138."
+- title: "Conditional expectation in an operator algebra, I"
+  authors: [Hisaharu Umegaki]
+  id: "10.2748/tmj/1178245177"
+  type: paper
+  location: https://doi.org/10.2748/tmj/1178245177
+  relationship: other
+  note: "Tohoku Math. J. (2) 6 (1954), 177-181. Existence, positivity, and operator-norm contractivity of tau-preserving conditional expectations onto unital von Neumann subalgebras of a finite von Neumann algebra, supplied via FilteredFiniteVNA fields E_filt, isCondExp_filt, E_tail, and isCondExp_tail (IsTauCondExp) in theorem_1_5_ab, theorem_1_5_c, and theorem_1_5_c_trivial_tail_criterion."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+summary:
+  title: "Multilinear Ergodic Singular Integrals and Polynomial Carleson Operators Converge Pointwise and Noncommutatively for Log-Dini Filtered Observables"
+  abstract: >-
+    For invertible measure-preserving Z-systems and Z^d-actions equipped with
+    covariant filtrations, and for arbitrary filtered finite von Neumann
+    algebras, observables in the Log-Dini filtration spaces satisfy pointwise
+    almost-everywhere and L^2 convergence, L^2 maximal bounds, finite L^1
+    r-variation (r > 2), simultaneous all-degree univariate and multivariate
+    polynomial Carleson uniform Cauchy convergence and a.e. maximal finiteness,
+    noncommutative two-sided almost uniform polynomial Carleson convergence,
+    and raw uncentered principal-value convergence for odd or shell-canceling
+    kernels when the tail is trivial. Four sharpness counterexamples establish
+    the necessity of odd-kernel cancellation, pairwise non-constant polynomial
+    differences, tail subtraction, and projection cutoffs.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    All five main theorems (Theorems 1.2, 1.3, 1.4, 1.5, and 1.6, 13 compared
+    declarations) and all five supporting lemmas (Lemmas 2.1, 2.2, 2.3, 3.1,
+    and 3.2) of version 1 of the paper, with zero custom Lean axioms (10
+    declarations unconditional; the 3 declarations of Theorem 1.5 take
+    Umegaki (1954) tau-preserving conditional expectations E_filt and E_tail
+    as supplied structure fields of FilteredFiniteVNA, which are not
+    formalized here).
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Finite von Neumann algebras are formalized concretely as VonNeumannAlgebra H
+    on a complex Hilbert space H with a faithful tracial state tau satisfying
+    sequential projection normality tau_normal, WOT-generation via the
+    bicommutant equality (union_m M_m)'' = M, and supplied tau-preserving
+    conditional expectations E_filt and E_tail via IsTauCondExp (Umegaki 1954).
+    Theorem 1.5(c)'s parenthetical examples (m >= 2 quantum spin chains and
+    L(F_infty)) are captured via the abstract dense trace-independence
+    criterion theorem_1_5_c_trivial_tail_criterion (with the m = 2 spin chain
+    constructed concretely in Hyperfinite.lean, while m > 2 and L(F_infty) are
+    not constructed in Lean). In RegistryChallenge.lean, theorem_1_6_b (with
+    a.e. divergence for both observables), theorem_1_6_c, and theorem_1_6_d
+    part (iii) existentially quantify the counterexample system or
+    noncommutative algebra (instantiated in the library by BernSpace,
+    BernSpace x AddCircle 1, and hyperFilteredVNA without formalizing
+    factorhood or hyperfiniteness predicates). Extended-real r-variation and
+    countable Kaplansky subadditivity take values in ENNReal so divergent
+    values equal infinity rather than defaulting to zero.
+review:
+  status: machine-checked
+  reviewers: []
+alignment:
+  namespace: MultilinearErgodic
+  statements:
+  - source: >-
+      Theorem 1.2(a), version 1. Pointwise a.e. and L^2 convergence of H_R^+,
+      H_R^-, and H_R together with one-sided L^2 maximal bounds (constant
+      depending only on k and P) for k >= 1, admissible integer-valued
+      polynomials P, discrete size-1 kernel K, invertible measure-preserving
+      probability system with covariant filtration F, and observables in
+      D_log^2.
+    lean: MultilinearErgodic.theorem_1_2_a
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2(b), version 1. L^1 r-variation bounds for H_R^+ and H_R^-
+      (constant depending only on r, k, P) and a.e. finite r-variation of H_R
+      for every r > 2 under the hypotheses of Theorem 1.2(a).
+    lean: MultilinearErgodic.theorem_1_2_b
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2(c), version 1. For a K-system filtration and odd size-1 kernel
+      K, the raw uncentered principal-value operator HRaw agrees a.e. with
+      two-sided H for all R >= 1, converges a.e. and in L^2, and has a.e.
+      finite r-variation for every r > 2.
+    lean: MultilinearErgodic.theorem_1_2_c
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.3(a)-(b), version 1. For observables in D_log^infty, there is a
+      single full-measure set on which, simultaneously for every d >= 0,
+      H_R^+(Q) and H_R^-(Q) are uniformly Cauchy over deg(Q) <= d, converge
+      pointwise for every such Q (together with H_R(Q)), and have finite
+      polynomial Carleson supremum.
+    lean: MultilinearErgodic.theorem_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.4(a), version 1. Higher-dimensional Z^d multilinear
+      Calderon-Zygmund L^2 and a.e. convergence, L^2 maximal bound, finite L^1
+      r-variation (r > 2), and raw principal-value convergence under trivial
+      common tail and vanishing shell sums for d >= 1, k >= 1, and distinct
+      nonzero integer dilations c_1, ..., c_k.
+    lean: MultilinearErgodic.theorem_1_4_a
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.4(b), version 1. Higher-dimensional Z^d simultaneous all-degree
+      multivariate polynomial Carleson uniform Cauchy convergence and a.e.
+      maximal finiteness over totalDegree(Q) <= p0 for observables in
+      D_log^{infty,(d)}.
+    lean: MultilinearErgodic.theorem_1_4_b
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.5(a)-(b), version 1. In any filtered finite von Neumann algebra
+      (with supplied Umegaki conditional expectations) with k >= 1, admissible
+      P, size-1 kernel K, observables in D_log^infty, and epsilon > 0,
+      constructs a single star projection e with Re(tau(1 - e)) < epsilon on
+      which, simultaneously for every d >= 0, H_R^{nc,+}(Q) and H_R^{nc,-}(Q)
+      are two-sided almost uniformly Cauchy over deg(Q) <= d, converge in
+      operator norm from both sides, and have finite two-sided Carleson
+      supremum on e.
+    lean: MultilinearErgodic.theorem_1_5_ab
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.5(c), version 1. For a filtered finite von Neumann algebra
+      (with supplied conditional expectations) with trivial tail, k >= 1,
+      admissible P, and odd size-1 kernel K, the raw uncentered noncommutative
+      principal-value operator equals HNCMod at Q = 0 for all R >= 1 and
+      converges two-sided almost uniformly.
+    lean: MultilinearErgodic.theorem_1_5_c
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.5(c) trivial-tail criterion, version 1. In any filtered finite
+      von Neumann algebra (with supplied conditional expectations), an
+      L^2(M, tau)-dense subset of elements trace-independent of M_{-K} for
+      sufficiently large K implies trivial tail T = C*1.
+    lean: MultilinearErgodic.theorem_1_5_c_trivial_tail_criterion
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.6(a), version 1. Necessity of odd-kernel cancellation on the
+      constant observables f_j = 1.
+    lean: MultilinearErgodic.theorem_1_6_a
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.6(b), version 1. Necessity of pairwise non-constant polynomial
+      differences: for every integer shift b, existence of a probability
+      K-system (instantiated in the library by BernSpace) with P_1(n) = n,
+      P_2(n) = n + b and K(n) = 1/n admitting D_log^infty observables whose
+      H_R^+ diverges to +infty a.e.
+    lean: MultilinearErgodic.theorem_1_6_b
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.6(c), version 1. Necessity of tail subtraction: existence of a
+      non-K probability system (instantiated in the library by BernSpace x
+      AddCircle 1) with mean-zero tail-measurable observables whose raw
+      one-sided sum diverges everywhere while H_R^+ vanishes a.e.
+    lean: MultilinearErgodic.theorem_1_6_c
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.6(d), version 1. Logarithmic naive L^infty barrier, explicit
+      2-adic sign identity and two-sided divergence, and existence of a
+      noncommutative filtered finite von Neumann algebra with trivial tail and
+      self-adjoint unitary observable u in M_0 cap D_log^infty (E_{-1}(u) = 0,
+      tau(u) = 0) whose H_R^{nc}(0) fails to be Cauchy in operator norm
+      (instantiated in the library by hyperFilteredVNA).
+    lean: MultilinearErgodic.theorem_1_6_d
+    module: RegistryChallenge
+    status: proved
