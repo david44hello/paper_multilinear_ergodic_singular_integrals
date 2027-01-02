@@ -1,0 +1,25 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MultilinearErgodic.theorem_1_2_a",
+    "MultilinearErgodic.theorem_1_2_b",
+    "MultilinearErgodic.theorem_1_2_c",
+    "MultilinearErgodic.theorem_1_3",
+    "MultilinearErgodic.theorem_1_4_a",
+    "MultilinearErgodic.theorem_1_4_b",
+    "MultilinearErgodic.theorem_1_5_ab",
+    "MultilinearErgodic.theorem_1_5_c",
+    "MultilinearErgodic.theorem_1_5_c_trivial_tail_criterion",
+    "MultilinearErgodic.theorem_1_6_a",
+    "MultilinearErgodic.theorem_1_6_b",
+    "MultilinearErgodic.theorem_1_6_c",
+    "MultilinearErgodic.theorem_1_6_d"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
